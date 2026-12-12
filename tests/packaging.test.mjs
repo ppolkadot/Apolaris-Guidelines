@@ -1,40 +1,40 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
+
 const repo = new URL("../", import.meta.url);
-const skill = "skills/polaris-guidelines/SKILL.md";
-const read = (p) => readFileSync(new URL(p, repo), "utf8");
-test("skill has discoverable metadata and a compact entry point", () => {
-  assert.ok(existsSync(fileURLToPath(new URL(skill, repo))), "Polaris skill entry point is missing");
+const base = "skills/apolaris-guidelines/";
+const skill = base + "SKILL.md";
+const read = (path) => readFileSync(new URL(path, repo), "utf8");
+
+test("metadata matches the folder, declares version and stays compact", () => {
   const md = read(skill);
-  assert.match(md, /^---\r?\nname: polaris-guidelines\r?\ndescription: Use when [^\r\n]{20,500}\r?\n---\r?\n/);
-  assert.ok(md.split(/\r?\n/).length <= 125, "link longer guidance instead of bloating the entry point");
+  assert.match(md, /^---\r?\nname: apolaris-guidelines\r?\ndescription: [^\r\n]{20,1024}\r?\nmetadata:\r?\n  version: "\d+\.\d+\.\d+"\r?\n---\r?\n/);
+  assert.ok(md.split(/\r?\n/).length <= 125);
 });
-test("local documentation links stay in the repository and resolve", () => {
-  for (const path of ["README.md", skill, "evals/scenarios.md", "skills/polaris-guidelines/references/field-guide.md", "skills/polaris-guidelines/references/polish-patterns.md"]) {
+
+test("local documentation links are safe and resolve", () => {
+  const refs = readdirSync(new URL(base + "references/", repo)).map(name => base + "references/" + name);
+  for (const path of ["README.md", "COMPATIBILITY.md", "CHANGELOG.md", skill, "evals/scenarios.md", "evals/discovery.md", ...refs]) {
     for (const [, target] of read(path).matchAll(/\[[^\]\r\n]+\]\(([^)\s]+)\)/g)) {
       if (/^(https?:|#)/.test(target)) continue;
       const dest = posix.normalize(posix.join(posix.dirname(path), target.split("#")[0]));
       assert.ok(!dest.startsWith("../") && !dest.startsWith("/"), target);
-      assert.ok(existsSync(fileURLToPath(new URL(dest, repo))), `${path}: ${target}`);
+      assert.ok(existsSync(new URL(dest, repo)), path + ": " + target);
     }
   }
 });
-test("scenario suite covers essential information, recovery, and deliberate character", () => {
-  const scenarios = read("evals/scenarios.md");
-  for (const id of ["incident-dashboard", "mobile-checkout", "culture-landing", "async-upload", "trade-controls"]) {
-    assert.match(scenarios, new RegExp(id));
-  }
-  assert.match(scenarios, /Critical fail/i);
-  assert.match(scenarios, /not an automated/i);
+
+test("portable prompt regenerates from the canonical skill without drift", () => {
+  execFileSync(process.execPath, [fileURLToPath(new URL("scripts/build-portable.mjs", repo)), "--check"]);
+  assert.doesNotMatch(read("PORTABLE-PROMPT.md"), /\]\(references\//);
 });
-test("polish reference remains discoverable without bloating the core skill", () => {
-  const reference = "skills/polaris-guidelines/references/polish-patterns.md";
-  assert.match(read(skill), /\(references\/polish-patterns\.md\)/);
-  assert.match(read(reference), /typography/i);
-  for (const id of ["layout-shift-localization", "honest-product-story"]) {
-    assert.ok(read("evals/scenarios.md").includes(id), id);
-  }
+
+test("scenarios disambiguate hard failures and untested behavior", () => {
+  assert.match(read("evals/scenarios.md"), /Critical fail.*audit-only/);
+  assert.match(read("evals/scenarios.md"), /manual evaluation, not an automated/);
+  assert.match(read("evals/discovery.md"), /Do not load.*Shopify Polaris/);
 });

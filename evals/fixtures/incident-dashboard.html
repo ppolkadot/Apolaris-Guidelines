@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>incident-dashboard</title>
+<style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#1d2230;background:#f9fafb}button,input,select,summary{font:inherit;margin:.25em;padding:.35em}button,summary{cursor:pointer}table{border-collapse:collapse;max-width:100%}td,th{border-bottom:1px solid #aab4bf;padding:.4em;text-align:start}caption{text-align:start}.cards{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.cards>*{border:1px solid #bbc;padding:1rem}.brand,.festival{padding:1rem;background:linear-gradient(120deg,#e8ddff,#e1f7ff)}.festival{background:repeating-linear-gradient(25deg,#ffdb33,#ffdb33 4px,#ffe15a 4px,#ffe15a 6px)}.red{color:#a70035}.amber{color:#854900}.cut{margin:.25em 0}
+</style>
+<main>
+<header class="brand"><h1>Incidents</h1><button data-new-incident>New incident</button></header>
+<section class="cards"><div>🌟 Dashboard<br>1 critical</div><div>⚡ Realtime<br>3 open</div><div>✨ Pro<br>2 assigned</div><div>★ Overview<br>1 waiting</div></section>
+<button data-new-incident>New incident</button>
+<table><caption>Open incidents</caption><tr><th>Incident</th><th>Severity</th><th>Action</th></tr><tr><td>Payments unavailable</td><td><span class="dot red" aria-label="Critical">●</span></td><td><button data-msg="Escalation queued">Escalate</button></td></tr><tr><td>Delayed receipts</td><td><span class="dot amber" aria-label="Warning">●</span></td><td><button data-msg="Opened delayed receipts">Open</button></td></tr></table>
+<dialog id="incident" aria-labelledby="incident-title"><form method="dialog"><h2 id="incident-title">New incident</h2><label>Summary <input autofocus></label><button>Close</button></form></dialog><p id="feedback" role="status"></p><script>for(const button of document.querySelectorAll("[data-new-incident]"))button.onclick=()=>document.querySelector("#incident").showModal();</script>
+</main>
+<script>for(const btn of document.querySelectorAll('[data-msg]'))btn.addEventListener('click',()=>{document.querySelector('#feedback').textContent=btn.dataset.msg;});</script>
+</html>

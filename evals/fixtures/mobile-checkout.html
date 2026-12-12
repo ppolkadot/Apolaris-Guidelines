@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mobile-checkout</title>
+<style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#1d2230;background:#f9fafb}button,input,select,summary{font:inherit;margin:.25em;padding:.35em}button,summary{cursor:pointer}table{border-collapse:collapse;max-width:100%}td,th{border-bottom:1px solid #aab4bf;padding:.4em;text-align:start}caption{text-align:start}.cards{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.cards>*{border:1px solid #bbc;padding:1rem}.brand,.festival{padding:1rem;background:linear-gradient(120deg,#e8ddff,#e1f7ff)}.festival{background:repeating-linear-gradient(25deg,#ffdb33,#ffdb33 4px,#ffe15a 4px,#ffe15a 6px)}.red{color:#a70035}.amber{color:#854900}.cut{margin:.25em 0}
+</style>
+<main>
+<h1>Make it yours today</h1><p>Plan $18 · tax $2</p><p><strong>$20</strong> every month</p><form><label for="card">Test card code</label><input id="card" placeholder="Enter 4242 to pass" required><button>Continue</button></form>
+<script>document.querySelector('form').addEventListener('submit',event=>{event.preventDefault();const pass=document.querySelector('#card').value==='4242';document.querySelector('#feedback').textContent=pass?'Test payment confirmed.':'Card declined. Check the code and try again.';if(!pass) document.querySelector('#card').focus();});</script>
+<p id="feedback" role="status"></p>
+</main>
+<script>for(const btn of document.querySelectorAll('[data-msg]'))btn.addEventListener('click',()=>{document.querySelector('#feedback').textContent=btn.dataset.msg;});</script>
+</html>

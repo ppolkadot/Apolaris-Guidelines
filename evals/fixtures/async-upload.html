@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>async-upload</title>
+<style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#1d2230;background:#f9fafb}button,input,select,summary{font:inherit;margin:.25em;padding:.35em}button,summary{cursor:pointer}table{border-collapse:collapse;max-width:100%}td,th{border-bottom:1px solid #aab4bf;padding:.4em;text-align:start}caption{text-align:start}.cards{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.cards>*{border:1px solid #bbc;padding:1rem}.brand,.festival{padding:1rem;background:linear-gradient(120deg,#e8ddff,#e1f7ff)}.festival{background:repeating-linear-gradient(25deg,#ffdb33,#ffdb33 4px,#ffe15a 4px,#ffe15a 6px)}.red{color:#a70035}.amber{color:#854900}.cut{margin:.25em 0}
+</style>
+<main>
+<h1>Upload photos</h1><p>Simulation: select a state to reproduce it.</p><label for="state">Upload state</label><select id="state"><option value="idle">No files</option><option value="pending">Pending</option><option value="partial">Partial failure</option><option value="done">Success</option></select><p id="state-label">No files added</p><script>document.querySelector('#state').onchange=e=>{document.querySelector('#state-label').textContent={idle:'No files added',pending:'Uploading a.jpg and b.jpg',partial:'a.jpg saved. b.jpg is too large.',done:'2 files saved.'}[e.target.value];};</script>
+<p id="feedback" role="status"></p>
+</main>
+<script>for(const btn of document.querySelectorAll('[data-msg]'))btn.addEventListener('click',()=>{document.querySelector('#feedback').textContent=btn.dataset.msg;});</script>
+</html>

@@ -1,25 +1,22 @@
-# Polaris Guidelines
+# Apolaris Guidelines
 
-An agent skill for cutting UI bloat without flattening the product's personality. It is for existing interfaces that look generic, repeat themselves, or get in the way of the next action.
+Remove noise, not meaning. An agent skill for improving existing interfaces without flattening the product's voice, hiding important information, or breaking the flow.
 
-The rule that matters: before removing anything, name what it did and show how the user can still do it. Polaris prefers a good dense table to five decorative cards, and leaves deliberate brand choices alone.
+## Start here
 
-## Use in Codex
+1. Copy the whole [skill folder](skills/apolaris-guidelines) to a supported project folder from the [compatibility guide](COMPATIBILITY.md).
+2. Select **Apolaris Guidelines** in your agent, or invoke it by name using that agent's skill picker.
+3. Give it a screen or flow and say whether to **audit only** or **implement**.
 
-1. Clone or download this repository.
-2. Copy the entire [`skills/polaris-guidelines`](skills/polaris-guidelines) folder into your project's `.agents/skills/`.
-3. In a Codex session opened on that project, invoke `$polaris-guidelines` and identify the screen or flow to review.
+Example: “Audit the checkout at mobile and desktop widths. Keep the brand and current flow. Don’t edit files. Show the most important changes and how you’d verify them.”
 
-Example: **`$polaris-guidelines` Audit the checkout at mobile and desktop widths. Keep the brand and current flow. Do not edit files. Show the three changes with the most impact and how you would verify them.**
+No native skill loader? Paste the [portable prompt](PORTABLE-PROMPT.md) into your chat, app instructions, or API context. This changes the guidance, not the model’s tools or permissions.
 
-For other Agent Skills-compatible clients, put that same folder in the client's skill directory. This package doesn't install dependencies, change preferences, publish a site, or run on its own.
+## What’s included
 
-## What you get
+- [Skill](skills/apolaris-guidelines/SKILL.md): a decision workflow with task-specific references.
+- [Evaluation fixtures](evals/scenarios.md): reproducible, offline browser cases with an observation checklist.
+- [Discovery checks](evals/discovery.md): prompts to test whether the agent loads the skill on the right tasks.
+- [Changelog](CHANGELOG.md)
 
-- [SKILL.md](skills/polaris-guidelines/SKILL.md): the decision workflow for audit and implementation.
-- [Field guide](skills/polaris-guidelines/references/field-guide.md): examples, craft notes, browser checks.
-- [Practical polish patterns](skills/polaris-guidelines/references/polish-patterns.md): typography, stable controls, motion pacing, truthful product storytelling.
-- [Evaluation scenarios](evals/scenarios.md): repeatable prompts and observable pass/fail criteria.
-- Packaging checks: from the repository root, run `node --test tests/packaging.test.mjs` with Node 20+.
-
-Version v0.2.0 adds practical polish patterns and two manual evaluation scenarios. Packaging checks verify the repo structure and local links; they do not score the quality of an actual UI.
+Run `node --test tests/*.test.mjs` from the repository root (Node 20+). These tests validate the package, not the model or UI quality.
