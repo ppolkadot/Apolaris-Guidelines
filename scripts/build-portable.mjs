@@ -6,6 +6,7 @@ if (!src.startsWith("---\n") || end === -1) throw new Error("Missing skill front
 const body = src.slice(end + 5)
   .replace(/^<!-- native-only:start -->\n[\s\S]*?^<!-- native-only:end -->\n?/gm,"")
   .replace(/\n{3,}/g,"\n\n").trim();
+if (/^ {0,3}\[[^\]\n]+\]:/m.test(body)) throw new Error("Use inline Markdown links only");
 if (/<!-- native-only:|\]\((?!https?:\/\/|#)/i.test(body)) throw new Error("Prompt depends on an unavailable reference");
 const prompt = body.replace("# Apolaris Guidelines", "# Apolaris Guidelines: portable prompt") +
   "\n\nUse these instructions in a chat without a skill loader. Analyze only the material the user provides. If you cannot edit or verify the interface, give a static audit and do not claim otherwise.\n";

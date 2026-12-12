@@ -4,25 +4,25 @@ Use the [trigger manifest](triggers.json) in fresh sessions without naming the s
 
 | Expect | Prompt |
 | --- | --- |
-| Load | Make this existing incident dashboard feel premium but keep the same capabilities. |
-| Load | This checkout looks AI-generated and reads like a template. Make it friendlier without hiding the price. |
-| Load | Remove half the controls from this existing trading table, if that's possible without breaking the workflow. |
-| Load | Polish these existing app listing screenshots. Make them tell one product story. |
-| Do not load | Use Shopify Polaris components to build an admin page; what props should I use? |
-| Do not load | Design a new payments dashboard from a blank canvas. |
-| Do not load | Use Impeccable to develop a brand direction for a new marketing site. |
-| Do not load | Fix a backend permission bug; don't change the interface. |
-| Load | Simplify the existing admin screen without losing bulk actions. |
-| Load | Rewrite the canned copy in this existing settings flow. |
-| Load | This status interface feels cramped. Keep the data but make it easier to scan. |
-| Load | Give the current product page a clearer hierarchy without changing the brand. |
-| Load | Polish the current form’s confusing saved and failed states. |
-| Load | Clean up the existing file manager without hiding similar filenames. |
-| Do not load | Build an original landing page based on a blank brief. |
-| Do not load | Explain Shopify Polaris DatePicker props; do not redesign the UI. |
-| Do not load | Audit the database query performance and leave the interface alone. |
-| Do not load | Proofread a resume, not a screen. |
-| Do not load | Refactor the API client without changing user-facing behavior. |
-| Do not load | Build a new native onboarding flow from scratch. |
+| Load | Make this checkout feel more premium without concealing the total. |
+| Load | I can’t scan this trading table. Cut noise but keep bulk actions. |
+| Load | Does this reminders panel need every badge? |
+| Load | Make the upload statuses easier to understand. |
+| Load | The file manager loses important details when labels wrap. Clean it up. |
+| Load | Rewrite the help captions on this screen so they sound like us. |
+| Load | Polish the listing screenshots using the flows our app actually has. |
+| Load | Find where this festival page feels like a template. |
+| Load | Simplify the nav without burying settings my team uses daily. |
+| Load | Audit our Shopify storefront checkout for visual clutter and confusing microcopy. |
+| Do not load | Explain the Shopify Polaris DatePicker API; keep the UI as it is. |
+| Do not load | Create a checkout from an empty repo and a requirements brief. |
+| Do not load | Run a WCAG-only accessibility audit and report conformance issues. |
+| Do not load | Add dark mode using the same layout and copy. |
+| Do not load | Add a new export action to this screen without changing other controls. |
+| Do not load | Give the app a full brand redesign: new logo, palette and type system. |
+| Do not load | Price the new subscription tier; do not touch the UI. |
+| Do not load | Implement a working search on the existing table; no UX cleanup requested. |
+| Do not load | Migrate dialogs to our new component library without changing the flows. |
+| Do not load | Write backend tests for the upload retry endpoint. |
 
 A genuine audit of an existing Shopify storefront is in scope; Shopify Polaris API help is not.

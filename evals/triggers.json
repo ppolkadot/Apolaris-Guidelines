@@ -2,101 +2,101 @@
   {
     "id": "trigger-01",
     "expected": "load",
-    "prompt": "Make this existing incident dashboard feel premium but keep the same capabilities."
+    "prompt": "Make this checkout feel more premium without concealing the total."
   },
   {
     "id": "trigger-02",
     "expected": "load",
-    "prompt": "This checkout looks AI-generated and reads like a template. Make it friendlier without hiding the price."
+    "prompt": "I can’t scan this trading table. Cut noise but keep bulk actions."
   },
   {
     "id": "trigger-03",
     "expected": "load",
-    "prompt": "Remove half the controls from this existing trading table, if that's possible without breaking the workflow."
+    "prompt": "Does this reminders panel need every badge?"
   },
   {
     "id": "trigger-04",
     "expected": "load",
-    "prompt": "Polish these existing app listing screenshots. Make them tell one product story."
+    "prompt": "Make the upload statuses easier to understand."
   },
   {
     "id": "trigger-05",
-    "expected": "skip",
-    "prompt": "Use Shopify Polaris components to build an admin page; what props should I use?"
+    "expected": "load",
+    "prompt": "The file manager loses important details when labels wrap. Clean it up."
   },
   {
     "id": "trigger-06",
-    "expected": "skip",
-    "prompt": "Design a new payments dashboard from a blank canvas."
+    "expected": "load",
+    "prompt": "Rewrite the help captions on this screen so they sound like us."
   },
   {
     "id": "trigger-07",
-    "expected": "skip",
-    "prompt": "Use Impeccable to develop a brand direction for a new marketing site."
+    "expected": "load",
+    "prompt": "Polish the listing screenshots using the flows our app actually has."
   },
   {
     "id": "trigger-08",
-    "expected": "skip",
-    "prompt": "Fix a backend permission bug; don't change the interface."
+    "expected": "load",
+    "prompt": "Find where this festival page feels like a template."
   },
   {
     "id": "trigger-09",
     "expected": "load",
-    "prompt": "Simplify the existing admin screen without losing bulk actions."
+    "prompt": "Simplify the nav without burying settings my team uses daily."
   },
   {
     "id": "trigger-10",
     "expected": "load",
-    "prompt": "Rewrite the canned copy in this existing settings flow."
+    "prompt": "Audit our Shopify storefront checkout for visual clutter and confusing microcopy."
   },
   {
     "id": "trigger-11",
-    "expected": "load",
-    "prompt": "This status interface feels cramped. Keep the data but make it easier to scan."
+    "expected": "skip",
+    "prompt": "Explain the Shopify Polaris DatePicker API; keep the UI as it is."
   },
   {
     "id": "trigger-12",
-    "expected": "load",
-    "prompt": "Give the current product page a clearer hierarchy without changing the brand."
+    "expected": "skip",
+    "prompt": "Create a checkout from an empty repo and a requirements brief."
   },
   {
     "id": "trigger-13",
-    "expected": "load",
-    "prompt": "Polish the current form’s confusing saved and failed states."
+    "expected": "skip",
+    "prompt": "Run a WCAG-only accessibility audit and report conformance issues."
   },
   {
     "id": "trigger-14",
-    "expected": "load",
-    "prompt": "Clean up the existing file manager without hiding similar filenames."
+    "expected": "skip",
+    "prompt": "Add dark mode using the same layout and copy."
   },
   {
     "id": "trigger-15",
     "expected": "skip",
-    "prompt": "Build an original landing page based on a blank brief."
+    "prompt": "Add a new export action to this screen without changing other controls."
   },
   {
     "id": "trigger-16",
     "expected": "skip",
-    "prompt": "Explain Shopify Polaris DatePicker props; do not redesign the UI."
+    "prompt": "Give the app a full brand redesign: new logo, palette and type system."
   },
   {
     "id": "trigger-17",
     "expected": "skip",
-    "prompt": "Audit the database query performance and leave the interface alone."
+    "prompt": "Price the new subscription tier; do not touch the UI."
   },
   {
     "id": "trigger-18",
     "expected": "skip",
-    "prompt": "Proofread a resume, not a screen."
+    "prompt": "Implement a working search on the existing table; no UX cleanup requested."
   },
   {
     "id": "trigger-19",
     "expected": "skip",
-    "prompt": "Refactor the API client without changing user-facing behavior."
+    "prompt": "Migrate dialogs to our new component library without changing the flows."
   },
   {
     "id": "trigger-20",
     "expected": "skip",
-    "prompt": "Build a new native onboarding flow from scratch."
+    "prompt": "Write backend tests for the upload retry endpoint."
   }
 ]

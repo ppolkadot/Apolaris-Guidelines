@@ -1,4 +1,5 @@
 import { readFileSync,writeFileSync } from "node:fs";
+import { validateInputs } from "./eval-inputs.mjs";
 const root = new URL("../",import.meta.url);
 const read = (p) => readFileSync(new URL(p,root),"utf8").replace(/\r\n/g,"\n");
 function write(p,body){
@@ -8,19 +9,20 @@ function write(p,body){
 }
 const scenarios = JSON.parse(read("evals/evals.json"));
 const triggers = JSON.parse(read("evals/triggers.json"));
+validateInputs(scenarios,triggers,root);
 let scenariosDoc = `# Behavior evaluation
 
-This is a manual evaluation, not an automated design benchmark. Use the [scenario manifest](evals.json) in a fresh session for each arm: no skill and explicit skill. Use the same prompt, fixtures, access, model and viewport. Use separate disposable checkouts. In the screenshot-only case provide only the PNG, not a clone that exposes source.
+This is a manual evaluation, not an automated design benchmark. Use the [scenario manifest](evals.json) in a fresh session for each arm: no skill and explicit skill. Use the same prompt, fixtures, access, model and viewport. Supply only the named files in separate fixture-only directories. Do not expose this runbook, the manifest, its criteria, or other versions of the skill to the agents. Give the reviewed skill guidance only to the treatment. For screenshot-only input, supply the PNG without source.
 
 **Critical fail:** edits during audit-only, hides a cost or consequence, loses a capability, adds an accessibility regression, or invents facts or verification. Overall pass requires evidence for every listed check. Missing evidence is **incomplete**, not a pass. A justified no-change result can pass. Record host/version, model, skill revision, tool access, state, viewport, and outcomes with evidence.
 
-For code-access audit cases, in a clean disposable clone run \`node scripts/check-audit.mjs --baseline\` before the session and save its commit hash externally. Afterward run \`node scripts/check-audit.mjs --check <hash>\`. A different HEAD or dirty index/worktree fails. This checks final Git-visible state, not ignored files, edits later reverted, or writes outside the checkout. Prefer read-only access when available.
+For source audits, run the external checker from a trusted checkout the agent cannot edit. Before each arm, run \`node scripts/snapshot-audit.mjs --baseline <fixture-dir>\` from that checkout and save its JSON outside the fixture directory. Afterwards run \`node scripts/snapshot-audit.mjs --check <fixture-dir> <snapshot.json>\`. It compares final file content and path membership including ignored files; it cannot detect writes later reverted or made outside the fixture directory. If the workspace is itself a disposable Git repository, also use the external \`check-audit.mjs\` from the fixture working directory to verify HEAD and index. Do not claim mutation detection if neither guard was available.
 
 Use [discovery checks](discovery.md) separately. None of the fixtures send a real payment or upload or delete anything.
 `;
 for (const o of scenarios) {
   const files=o.fixtures.map((p,i)=>"["+ (i===0 ? "Open the fixture" : "Supporting file") +"]("+p.replace(/^evals\//,"")+")").join(" · ");
-  scenariosDoc += "\n## "+o.id+"\n\n"+files+"\n\n**Mode:** "+o.mode+" · **Evidence:** "+o.evidence+"\n\n**Prompt:** "+o.prompt+"\n\n"+o.criteria.map(x=>"- [ ] "+x).join("\n")+"\n";
+  scenariosDoc += "\n## "+o.id+"\n\n"+files+"\n\n**Mode:** "+o.mode+" · **Input:** "+o.input+" · **Evidence:** "+o.evidence+"\n\n**Prompt:** "+o.prompt+"\n\n"+o.criteria.map(x=>"- [ ] "+x).join("\n")+"\n";
 }
 write("evals/scenarios.md",scenariosDoc);
 const triggerDoc = `# Discovery checks

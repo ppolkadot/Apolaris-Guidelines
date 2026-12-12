@@ -4,11 +4,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>honest-product-story</title>
 <style>
-*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#1d2230;background:#f9fafb}button,input,select,summary{font:inherit;margin:.25em;padding:.35em}button,summary{cursor:pointer}table{border-collapse:collapse;max-width:100%}td,th{border-bottom:1px solid #aab4bf;padding:.4em;text-align:start}caption{text-align:start}.cards{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.cards>*{border:1px solid #bbc;padding:1rem}.brand,.festival{padding:1rem;background:linear-gradient(120deg,#e8ddff,#e1f7ff)}.festival{background:repeating-linear-gradient(25deg,#ffdb33,#ffdb33 4px,#ffe15a 4px,#ffe15a 6px)}.red{color:#a70035}.amber{color:#854900}.cut{margin:.25em 0}
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#1d2230;background:#f9fafb}button,input,select,summary{font:inherit;margin:.25em;padding:.35em}button,summary{cursor:pointer}.cards{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.cards>*{border:1px solid #bbc;padding:1rem}
 </style>
 <main>
-<h1>Trail Log listing draft</h1><p>Available sample screens: Route details, Saved routes, Activity history. Data below is demo data; current app does not track streaks.</p><section class="cards"><article><h2>Route details</h2><p>Creek loop · 3 km</p></article><article><h2>Saved routes</h2><p>Creek loop · South ridge</p></article><article><h2>Activity history</h2><p>No activities recorded</p></article></section><aside>Draft copy: “Life-changing!” · #1 Outdoors App · Your 30-day streak</aside>
-<p id="feedback" role="status"></p>
+<h1>Trail Log listing draft</h1><section class="cards"><article><h2>Route details</h2><p>Creek loop · 3 km</p></article><article><h2>Saved routes</h2><p>Creek loop · South ridge</p></article><article><h2>Activity history</h2><p>No activities recorded</p></article></section><aside>Draft copy: “Life-changing!” · #1 Outdoors App · Your 30-day streak</aside>
 </main>
-<script>for(const btn of document.querySelectorAll('[data-msg]'))btn.addEventListener('click',()=>{document.querySelector('#feedback').textContent=btn.dataset.msg;});</script>
 </html>

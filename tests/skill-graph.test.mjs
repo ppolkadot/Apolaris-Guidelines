@@ -24,6 +24,8 @@ test("copied skill resolves its own graph and rejects escape, orphan, and broken
     assert.throws(() => verifySkill(copy), /missing heading/);
     writeFileSync(entry, original + "\n[Directory](references/)\n");
     assert.throws(() => verifySkill(copy), /not a file/);
+    writeFileSync(entry, original + "\n[Guide][outside]\n\n[outside]: ../outside.md\n");
+    assert.throws(() => verifySkill(copy), /inline Markdown links/);
     writeFileSync(entry, original);
     writeFileSync(join(copy, "references", "orphan.md"), "# Orphan");
     assert.throws(() => verifySkill(copy), /unreachable/);
@@ -36,7 +38,7 @@ test("entry and portable prompt enforce evidence boundaries", () => {
   for (const file of ["skills/apolaris-guidelines/SKILL.md", "PORTABLE-PROMPT.md"]) {
     const md = readFileSync(new URL(file, root), "utf8");
     for (const marker of ["static-code","static-screenshot","visible","placeholder","open questions"]) assert.ok(md.includes(marker), file + ": " + marker);
-    assert.match(md, /screenshot.only[^\n]*audit.only/i);
+    assert.match(md, /screenshot alone supports a static visual audit/i);
   }
 });
 

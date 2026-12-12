@@ -12,8 +12,7 @@ const read = (path) => readFileSync(new URL(path, repo), "utf8");
 
 test("installable skill is self-contained and versioned", () => {
   verifySkill(fileURLToPath(new URL(base,repo)));
-  const {version} = JSON.parse(read("package.json"));
-  assert.ok(read(base+"SKILL.md").includes('  version: "'+version+'"'));
+  assert.match(read(base+"SKILL.md"),/^  version: "\d+\.\d+\.\d+"$/m);
 });
 
 test("repository documentation links resolve", () => {

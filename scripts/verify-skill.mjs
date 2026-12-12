@@ -57,6 +57,7 @@ export function verifySkill(directory) {
     if (seen.has(path)) return;
     seen.add(path);
     const source = text(path);
+    assert.doesNotMatch(noFence(source), /^ {0,3}\[[^\]\n]+\]:/m, "Use inline Markdown links only");
     const words = source.trim().split(/\s+/u).length;
     assert.ok(words <= (path === entry ? 1000 : 900), "word budget exceeded: " + relative(root,path));
     assert.doesNotMatch(source, /[?&](?:utm_[a-z_]+|bqrl|avpt)=/i, "tracking parameters");

@@ -1,0 +1,18 @@
+{
+  "provenance": "synthetic sample-record export",
+  "availableViews": [
+    "Route details",
+    "Saved routes",
+    "Activity history"
+  ],
+  "route": {
+    "name": "Creek loop",
+    "distanceKm": 3
+  },
+  "savedRoutes": [
+    "Creek loop",
+    "South ridge"
+  ],
+  "activities": [],
+  "verifiedClaims": []
+}

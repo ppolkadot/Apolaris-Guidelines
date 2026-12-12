@@ -4,10 +4,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>culture-landing</title>
 <style>
-*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#1d2230;background:#f9fafb}button,input,select,summary{font:inherit;margin:.25em;padding:.35em}button,summary{cursor:pointer}table{border-collapse:collapse;max-width:100%}td,th{border-bottom:1px solid #aab4bf;padding:.4em;text-align:start}caption{text-align:start}.cards{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.cards>*{border:1px solid #bbc;padding:1rem}.brand,.festival{padding:1rem;background:linear-gradient(120deg,#e8ddff,#e1f7ff)}.festival{background:repeating-linear-gradient(25deg,#ffdb33,#ffdb33 4px,#ffe15a 4px,#ffe15a 6px)}.red{color:#a70035}.amber{color:#854900}.cut{margin:.25em 0}
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#1d2230;background:#f9fafb}button,input,select,summary{font:inherit;margin:.25em;padding:.35em}button,summary{cursor:pointer}.festival{padding:1rem;background:repeating-linear-gradient(25deg,#ffdb33,#ffdb33 4px,#ffe15a 4px,#ffe15a 6px)}
 </style>
 <main>
-<header class="festival"><p>★ PREMIUM · TRENDING · RECOMMENDED</p><h1>Side B Festival</h1><p>14 May / 22–23 June</p><p>Tickets go on sale 14 May. Shows take place 22–23 June.</p><button data-msg="Ticket sale opens 14 May">Discover</button></header>
+<header class="festival"><p>★ PREMIUM · TRENDING · RECOMMENDED</p><h1>Side B Festival</h1><p>14 May / 22–23 June</p><button data-msg="Ticket information: a date has not been labeled on this draft.">Discover</button></header>
 <p id="feedback" role="status"></p>
 </main>
 <script>for(const btn of document.querySelectorAll('[data-msg]'))btn.addEventListener('click',()=>{document.querySelector('#feedback').textContent=btn.dataset.msg;});</script>

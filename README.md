@@ -20,3 +20,7 @@ No native skill loader? Paste the [portable prompt](PORTABLE-PROMPT.md) into you
 - [Changelog](CHANGELOG.md)
 
 Run `npm test` from the repository root (Node 20+; no dependency install). These checks validate package self-containment and evaluation files, not agent behavior. See the [evaluation runbook](evals/scenarios.md) for paired manual runs.
+
+## License
+
+The project and installable skill are [MIT licensed](LICENSE). The license does not grant rights in linked third-party media or trademarks.

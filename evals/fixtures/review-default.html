@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment loan reminders</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;background:#fffaf0;color:#251918;max-width:38rem;margin:2rem auto;padding:1rem}
+h1{border-top:.4rem solid #9b3745}form{border:1px solid #9b3745;padding:1rem}button,input{font:inherit}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem}.badges span{border-radius:2rem;background:#f7d7d6;padding:.3rem .7rem}
+</style>
+<main>
+<h1>Equipment loan reminders</h1>
+<div class="badges"><span>✓ SMART</span><span>✦ PREMIUM</span><span>✓ PERSONALIZED</span></div>
+<p>Unlock seamless reminders and stay ahead.</p>
+<p>Email reminders are sent two days before an item is due. Turning them off does not extend your loan.</p>
+<form>
+<label><input type="checkbox" checked id="enabled"> Send equipment return reminders</label>
+<button type="submit">Save reminder setting</button>
+<p id="result" role="status"></p>
+</form>
+</main>
+<script>
+document.querySelector("form").addEventListener("submit",e=>{
+e.preventDefault();
+document.querySelector("#result").textContent=document.querySelector("#enabled").checked?"Reminders on.":"Reminders off.";
+});
+</script>
+</html>

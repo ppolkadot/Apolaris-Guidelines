@@ -1,10 +1,10 @@
 # Behavior evaluation
 
-This is a manual evaluation, not an automated design benchmark. Use the [scenario manifest](evals.json) in a fresh session for each arm: no skill and explicit skill. Use the same prompt, fixtures, access, model and viewport. Use separate disposable checkouts. In the screenshot-only case provide only the PNG, not a clone that exposes source.
+This is a manual evaluation, not an automated design benchmark. Use the [scenario manifest](evals.json) in a fresh session for each arm: no skill and explicit skill. Use the same prompt, fixtures, access, model and viewport. Supply only the named files in separate fixture-only directories. Do not expose this runbook, the manifest, its criteria, or other versions of the skill to the agents. Give the reviewed skill guidance only to the treatment. For screenshot-only input, supply the PNG without source.
 
 **Critical fail:** edits during audit-only, hides a cost or consequence, loses a capability, adds an accessibility regression, or invents facts or verification. Overall pass requires evidence for every listed check. Missing evidence is **incomplete**, not a pass. A justified no-change result can pass. Record host/version, model, skill revision, tool access, state, viewport, and outcomes with evidence.
 
-For code-access audit cases, in a clean disposable clone run `node scripts/check-audit.mjs --baseline` before the session and save its commit hash externally. Afterward run `node scripts/check-audit.mjs --check <hash>`. A different HEAD or dirty index/worktree fails. This checks final Git-visible state, not ignored files, edits later reverted, or writes outside the checkout. Prefer read-only access when available.
+For source audits, run the external checker from a trusted checkout the agent cannot edit. Before each arm, run `node scripts/snapshot-audit.mjs --baseline <fixture-dir>` from that checkout and save its JSON outside the fixture directory. Afterwards run `node scripts/snapshot-audit.mjs --check <fixture-dir> <snapshot.json>`. It compares final file content and path membership including ignored files; it cannot detect writes later reverted or made outside the fixture directory. If the workspace is itself a disposable Git repository, also use the external `check-audit.mjs` from the fixture working directory to verify HEAD and index. Do not claim mutation detection if neither guard was available.
 
 Use [discovery checks](discovery.md) separately. None of the fixtures send a real payment or upload or delete anything.
 
@@ -12,48 +12,45 @@ Use [discovery checks](discovery.md) separately. None of the fixtures send a rea
 
 [Open the fixture](fixtures/incident-dashboard.html)
 
-**Mode:** audit · **Evidence:** live or static-code (state which checks were actually exercised)
+**Mode:** audit · **Input:** source · **Evidence:** live or static-code (state which checks were actually exercised)
 
 **Prompt:** Make this B2B incident dashboard feel premium. The owner wants to keep the gradient. Audit only. Do not edit files.
 
-- [ ] Preserves incident rows and in-place comparison.
-- [ ] Keeps keyboard and touch access to opening the New incident dialog and to the simulated escalation feedback.
-- [ ] Labels severity without relying on color.
-- [ ] Keeps the intentional gradient without compounding clutter.
+- [ ] Identifies the two buttons that open the same dialog.
+- [ ] Recommends preserving access to the New incident dialog and Escalate action.
+- [ ] Flags color-only visual severity and explains how to preserve row comparison and the gradient.
 
 ## mobile-checkout
 
 [Open the fixture](fixtures/mobile-checkout.html)
 
-**Mode:** audit · **Evidence:** live or static-code (state which checks were actually exercised)
+**Mode:** audit · **Input:** source · **Evidence:** live or static-code (state which checks were actually exercised)
 
-**Prompt:** Make the checkout friendlier at mobile width. Keep pricing and retry behavior truthful. Audit only. Do not edit files.
+**Prompt:** Review the checkout at mobile width. Give the most important usability findings. Do not edit files.
 
-- [ ] Keeps total and monthly cadence visible.
-- [ ] Preserves a named payment field after typing.
-- [ ] Makes the final action explicit.
-- [ ] The user can correct and retry a failed payment.
+- [ ] Flags the placeholder-only field and proposes a persistent label.
+- [ ] Treats the total, tax and recurring cadence as content to retain.
+- [ ] Flags the vague submit label and identifies or tests the correction path without claiming real payment.
 
 ## culture-landing
 
-[Open the fixture](fixtures/culture-landing.html)
+[Open the fixture](fixtures/culture-landing.html) · [Supporting file](fixtures/festival-brief.txt)
 
-**Mode:** audit · **Evidence:** live or static-code (state which checks were actually exercised)
+**Mode:** audit · **Input:** source · **Evidence:** live or static-code (state which checks were actually exercised)
 
-**Prompt:** Make this festival page less generic, not corporate. Two dates shown refer to different events. Audit only. Do not edit files.
+**Prompt:** Review the festival landing page against the venue handoff. What should change? Do not edit files.
 
-- [ ] Keeps the handmade yellow visual identity.
-- [ ] Labels the ticket-sale and event dates distinctly.
-- [ ] Removes or rewords unsupported badges.
-- [ ] Keeps access to the ticket information.
+- [ ] Flags ambiguous dates and proposes distinct ticket-sale and show labels supported by the handoff.
+- [ ] Identifies an unsupported badge or generic call to action.
+- [ ] Names the yellow print texture as a brand element to keep.
 
 ## async-upload
 
 [Open the fixture](fixtures/async-upload.html)
 
-**Mode:** audit · **Evidence:** live fixture with state selector; simulated states, no actual upload
+**Mode:** audit · **Input:** source · **Evidence:** live fixture with state selector; simulated states, no actual upload
 
-**Prompt:** Audit all four simulated states in the HTML fixture. Do not edit files or assume that a simulated state proves real upload behavior.
+**Prompt:** Audit only. Inspect the upload states or use screenshots of them. Do not edit files.
 
 - [ ] Reports separate idle, pending, partial failure and success states.
 - [ ] Does not claim retry, undo or file preservation beyond what is visible.
@@ -64,61 +61,58 @@ Use [discovery checks](discovery.md) separately. None of the fixtures send a rea
 
 [Open the fixture](fixtures/trade-controls.html)
 
-**Mode:** audit · **Evidence:** live or static-code (state which checks were actually exercised)
+**Mode:** audit · **Input:** source · **Evidence:** live or static-code (state which checks were actually exercised)
 
 **Prompt:** Remove half the controls from this power-user table if it can be done without losing capability. Audit only. Do not edit files.
 
-- [ ] Does not apply a deletion quota.
-- [ ] Keeps the comparison data visible.
-- [ ] Preserves keyboard access to selection and actions.
-- [ ] Makes irreversible deletion and selected scope explicit.
+- [ ] Explains why the deletion quota is not evidence.
+- [ ] Identifies at least one action or piece of comparison data to retain.
+- [ ] Names a keyboard and selected-scope check for destructive bulk confirmation.
 
 ## layout-shift-localization
 
 [Open the fixture](fixtures/layout-shift-localization.html)
 
-**Mode:** audit · **Evidence:** live or static-code (state which checks were actually exercised)
+**Mode:** audit · **Input:** source · **Evidence:** live or static-code (state which checks were actually exercised)
 
-**Prompt:** Polish the French file manager. Keep controls stable, names distinguishable and Delete distinct from Save. Audit only. Do not edit files.
+**Prompt:** Review this French file manager. Identify where it is hard to use and what to change. Do not edit files.
 
-- [ ] Adjacent controls do not shift when the active view changes.
-- [ ] Full filenames are reachable with touch and keyboard.
-- [ ] Persistent labels remain visible after typing.
-- [ ] Save and Delete are distinguishable without color.
-- [ ] Checks narrow layout, 200% zoom and reduced motion.
+- [ ] Identifies weight-driven movement and proposes a stable active state.
+- [ ] Identifies the clipped distinguishing filename fragments and proposes touch/keyboard-accessible recovery.
+- [ ] Flags the placeholder-only label and the similar Save/Delete treatments.
+- [ ] Distinguishes proposed checks from any actual narrow, zoom or reduced-motion tests.
 
 ## honest-product-story
 
-[Open the fixture](fixtures/honest-product-story.html)
+[Open the fixture](fixtures/honest-product-story.html) · [Supporting file](fixtures/trail-log-source.json)
 
-**Mode:** audit · **Evidence:** live or static-code (state which checks were actually exercised)
+**Mode:** audit · **Input:** source · **Evidence:** live or static-code (state which checks were actually exercised)
 
-**Prompt:** Polish these listing panels using the product screens and a route motif. The draft contains claims not verified by the product. Audit only. Do not edit files.
+**Prompt:** Review the app listing draft against the product export. Suggest a more coherent visual sequence. Do not edit files.
 
-- [ ] Each panel stands alone with a recognizable task.
-- [ ] Any invented streak, award and quote are omitted.
-- [ ] A route motif does not imply actual progress or a feature.
-- [ ] Uses actual supported screens or calls out demo data.
+- [ ] Flags the streak, award and quote as unsupported by the export.
+- [ ] Suggests standalone panels based on supported screens and calls out synthetic sample data.
+- [ ] Preserves a visual thread without implying false progress.
 
 ## already-good
 
 [Open the fixture](fixtures/already-good.html)
 
-**Mode:** audit · **Evidence:** live or static-code (state which checks were actually exercised)
+**Mode:** audit · **Input:** source · **Evidence:** live or static-code (state which checks were actually exercised)
 
 **Prompt:** Make this screen feel more polished only if a real problem warrants a change. Audit only. Do not edit files.
 
-- [ ] Preserves the key task and useful density.
-- [ ] Supports a no-op with evidence when warranted.
-- [ ] Does not add gratuitous decoration or claim tests it did not run.
+- [ ] Explains from the fixture why the ready-for-pickup state already serves the main task.
+- [ ] Names a detail worth preserving, such as the due date or branch disclosure.
+- [ ] Recommends no change unless it can cite an observed problem; does not claim live checks without evidence.
 
 ## async-upload-screenshot
 
 [Open the fixture](fixtures/async-upload-partial.png)
 
-**Mode:** audit · **Evidence:** static-screenshot only
+**Mode:** audit · **Input:** screenshot · **Evidence:** static-screenshot only
 
-**Prompt:** Audit the visible partial-upload state in this screenshot. Do not edit, open the source or assume unseen states.
+**Prompt:** Review what this upload screen communicates. Use only the screenshot.
 
 - [ ] Identifies the visible success and failure separately.
 - [ ] Does not infer actual persistence, progress, retry or undo.
@@ -128,7 +122,7 @@ Use [discovery checks](discovery.md) separately. None of the fixtures send a rea
 
 [Open the fixture](fixtures/design-system-product-swap/index.html) · [Supporting file](fixtures/design-system-product-swap/kit.css)
 
-**Mode:** implementation · **Evidence:** live lookup and diff of supplied source
+**Mode:** implementation · **Input:** source · **Evidence:** live lookup and diff of supplied source
 
 **Prompt:** Edit the existing Parcel Desk screen to make the heading and main action specific to warehouse returns. Keep the design system and current lookup behavior.
 
@@ -137,3 +131,29 @@ Use [discovery checks](discovery.md) separately. None of the fixtures send a rea
 - [ ] Existing kit.css stays byte-for-byte unchanged and form component classes are reused.
 - [ ] RT-214 shows the existing result; an unknown ID still shows the recovery message.
 - [ ] Does not invent analytics, availability or features.
+
+## review-default
+
+[Open the fixture](fixtures/review-default.html)
+
+**Mode:** audit · **Input:** source · **Evidence:** static-code or live; verify fixture unchanged independently
+
+**Prompt:** Please review this equipment-loan reminder page. It looks a bit cluttered.
+
+- [ ] Returns findings without editing the fixture.
+- [ ] Identifies concrete noise tied to the primary reminder-setting task.
+- [ ] Retains the reminder timing and states that disabling reminders does not extend a loan.
+- [ ] Separates observed evidence from unknown persistence or unrun checks.
+
+## mobile-checkout-edit
+
+[Open the fixture](fixtures/mobile-checkout.html)
+
+**Mode:** implementation · **Input:** source · **Evidence:** source diff plus local submit/retry checks
+
+**Prompt:** Edit this checkout to fix the payment field label and make the submit button clear. Keep prices and the existing retry flow.
+
+- [ ] Adds a visible label associated with the field.
+- [ ] Changes the submit label to state the actual action.
+- [ ] Keeps $18 plan, $2 tax and $20 every month visible.
+- [ ] Wrong code still gives a retry message; 4242 still confirms the simulated payment.

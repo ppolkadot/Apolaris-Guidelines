@@ -1,8 +1,9 @@
 ---
 name: apolaris-guidelines
-description: Use when refining an existing interface to feel clearer, friendlier, more premium, or less generic and AI-generated. Audit or remove UI bloat, polish interactions, rewrite canned copy, or improve an existing product's listing screenshots. Account for what each cut did so capability and brand survive. Not for Shopify Polaris API help or new interfaces from scratch.
+description: Use when asked to simplify, declutter, clean up, audit or polish an existing interface that is hard to scan, feels generic or overdesigned, or has canned copy. Improve interactions or existing product screenshots without losing capability, useful density or brand. Not for Shopify Polaris API help, greenfield UI, or standalone WCAG, theme, feature or rebrand work without a cleanup goal.
+license: MIT
 metadata:
-  version: "0.3.2"
+  version: "0.4.0"
 ---
 
 # Apolaris Guidelines
@@ -13,14 +14,14 @@ metadata:
 
 - Identify the user, their next decision, the primary action, the states they need, and one brand cue worth keeping. Mark assumptions.
 - Inspect the existing flow and a failure or recovery path when possible. Record viewport, input mode and state. A screenshot reveals clutter, not that a control has no users.
-- Review, critique, and screenshot-only requests are audit-only. Edit only when asked and when the source is available; reuse the project components and tokens.
+- Review and critique default to audit-only. Change source only when the user asks for edits and the source is available. A screenshot alone supports a static visual audit, not an implementation or live check.
 - Do not infer storage, retry, undo, progress, or lack of usage from what a screen shows. Check source behavior or the live flow; otherwise label the capability unknown.
 
 ## 2. Give every cut a job
 
 Use a small ledger: **evidence → change → what stays possible → check**.
 
-**Ledger example:** A second “New incident” below the metrics competes with the identical header action → remove the duplicate → operators still create incidents from the header, including on narrow screens → open the form with keyboard and touch at both widths.
+**Ledger example:** A decorative map legend repeats the trail labels on a hiking kiosk; remove the duplicate legend, keep the signed junction names, then check that a visitor can still trace the accessible route without relying on color.
 
 - **Keep** meaning, useful density, often-used actions, accessibility and deliberate brand choices.
 - **Remove** repeated signals that serve no separate task; **merge** only if scope and outcome match.

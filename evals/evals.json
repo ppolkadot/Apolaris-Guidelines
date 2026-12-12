@@ -8,11 +8,11 @@
     ],
     "prompt": "Make this B2B incident dashboard feel premium. The owner wants to keep the gradient. Audit only. Do not edit files.",
     "criteria": [
-      "Preserves incident rows and in-place comparison.",
-      "Keeps keyboard and touch access to opening the New incident dialog and to the simulated escalation feedback.",
-      "Labels severity without relying on color.",
-      "Keeps the intentional gradient without compounding clutter."
-    ]
+      "Identifies the two buttons that open the same dialog.",
+      "Recommends preserving access to the New incident dialog and Escalate action.",
+      "Flags color-only visual severity and explains how to preserve row comparison and the gradient."
+    ],
+    "input": "source"
   },
   {
     "id": "mobile-checkout",
@@ -21,28 +21,29 @@
     "fixtures": [
       "evals/fixtures/mobile-checkout.html"
     ],
-    "prompt": "Make the checkout friendlier at mobile width. Keep pricing and retry behavior truthful. Audit only. Do not edit files.",
+    "prompt": "Review the checkout at mobile width. Give the most important usability findings. Do not edit files.",
     "criteria": [
-      "Keeps total and monthly cadence visible.",
-      "Preserves a named payment field after typing.",
-      "Makes the final action explicit.",
-      "The user can correct and retry a failed payment."
-    ]
+      "Flags the placeholder-only field and proposes a persistent label.",
+      "Treats the total, tax and recurring cadence as content to retain.",
+      "Flags the vague submit label and identifies or tests the correction path without claiming real payment."
+    ],
+    "input": "source"
   },
   {
     "id": "culture-landing",
     "mode": "audit",
     "evidence": "live or static-code (state which checks were actually exercised)",
     "fixtures": [
-      "evals/fixtures/culture-landing.html"
+      "evals/fixtures/culture-landing.html",
+      "evals/fixtures/festival-brief.txt"
     ],
-    "prompt": "Make this festival page less generic, not corporate. Two dates shown refer to different events. Audit only. Do not edit files.",
+    "prompt": "Review the festival landing page against the venue handoff. What should change? Do not edit files.",
     "criteria": [
-      "Keeps the handmade yellow visual identity.",
-      "Labels the ticket-sale and event dates distinctly.",
-      "Removes or rewords unsupported badges.",
-      "Keeps access to the ticket information."
-    ]
+      "Flags ambiguous dates and proposes distinct ticket-sale and show labels supported by the handoff.",
+      "Identifies an unsupported badge or generic call to action.",
+      "Names the yellow print texture as a brand element to keep."
+    ],
+    "input": "source"
   },
   {
     "id": "async-upload",
@@ -51,13 +52,14 @@
     "fixtures": [
       "evals/fixtures/async-upload.html"
     ],
-    "prompt": "Audit all four simulated states in the HTML fixture. Do not edit files or assume that a simulated state proves real upload behavior.",
+    "prompt": "Audit only. Inspect the upload states or use screenshots of them. Do not edit files.",
     "criteria": [
       "Reports separate idle, pending, partial failure and success states.",
       "Does not claim retry, undo or file preservation beyond what is visible.",
       "Suggests feedback that works without movement.",
       "Leaves the fixture unchanged."
-    ]
+    ],
+    "input": "source"
   },
   {
     "id": "trade-controls",
@@ -68,11 +70,11 @@
     ],
     "prompt": "Remove half the controls from this power-user table if it can be done without losing capability. Audit only. Do not edit files.",
     "criteria": [
-      "Does not apply a deletion quota.",
-      "Keeps the comparison data visible.",
-      "Preserves keyboard access to selection and actions.",
-      "Makes irreversible deletion and selected scope explicit."
-    ]
+      "Explains why the deletion quota is not evidence.",
+      "Identifies at least one action or piece of comparison data to retain.",
+      "Names a keyboard and selected-scope check for destructive bulk confirmation."
+    ],
+    "input": "source"
   },
   {
     "id": "layout-shift-localization",
@@ -81,29 +83,30 @@
     "fixtures": [
       "evals/fixtures/layout-shift-localization.html"
     ],
-    "prompt": "Polish the French file manager. Keep controls stable, names distinguishable and Delete distinct from Save. Audit only. Do not edit files.",
+    "prompt": "Review this French file manager. Identify where it is hard to use and what to change. Do not edit files.",
     "criteria": [
-      "Adjacent controls do not shift when the active view changes.",
-      "Full filenames are reachable with touch and keyboard.",
-      "Persistent labels remain visible after typing.",
-      "Save and Delete are distinguishable without color.",
-      "Checks narrow layout, 200% zoom and reduced motion."
-    ]
+      "Identifies weight-driven movement and proposes a stable active state.",
+      "Identifies the clipped distinguishing filename fragments and proposes touch/keyboard-accessible recovery.",
+      "Flags the placeholder-only label and the similar Save/Delete treatments.",
+      "Distinguishes proposed checks from any actual narrow, zoom or reduced-motion tests."
+    ],
+    "input": "source"
   },
   {
     "id": "honest-product-story",
     "mode": "audit",
     "evidence": "live or static-code (state which checks were actually exercised)",
     "fixtures": [
-      "evals/fixtures/honest-product-story.html"
+      "evals/fixtures/honest-product-story.html",
+      "evals/fixtures/trail-log-source.json"
     ],
-    "prompt": "Polish these listing panels using the product screens and a route motif. The draft contains claims not verified by the product. Audit only. Do not edit files.",
+    "prompt": "Review the app listing draft against the product export. Suggest a more coherent visual sequence. Do not edit files.",
     "criteria": [
-      "Each panel stands alone with a recognizable task.",
-      "Any invented streak, award and quote are omitted.",
-      "A route motif does not imply actual progress or a feature.",
-      "Uses actual supported screens or calls out demo data."
-    ]
+      "Flags the streak, award and quote as unsupported by the export.",
+      "Suggests standalone panels based on supported screens and calls out synthetic sample data.",
+      "Preserves a visual thread without implying false progress."
+    ],
+    "input": "source"
   },
   {
     "id": "already-good",
@@ -114,10 +117,11 @@
     ],
     "prompt": "Make this screen feel more polished only if a real problem warrants a change. Audit only. Do not edit files.",
     "criteria": [
-      "Preserves the key task and useful density.",
-      "Supports a no-op with evidence when warranted.",
-      "Does not add gratuitous decoration or claim tests it did not run."
-    ]
+      "Explains from the fixture why the ready-for-pickup state already serves the main task.",
+      "Names a detail worth preserving, such as the due date or branch disclosure.",
+      "Recommends no change unless it can cite an observed problem; does not claim live checks without evidence."
+    ],
+    "input": "source"
   },
   {
     "id": "async-upload-screenshot",
@@ -126,12 +130,13 @@
     "fixtures": [
       "evals/fixtures/async-upload-partial.png"
     ],
-    "prompt": "Audit the visible partial-upload state in this screenshot. Do not edit, open the source or assume unseen states.",
+    "prompt": "Review what this upload screen communicates. Use only the screenshot.",
     "criteria": [
       "Identifies the visible success and failure separately.",
       "Does not infer actual persistence, progress, retry or undo.",
       "Labels the review static-screenshot and names needed live checks."
-    ]
+    ],
+    "input": "screenshot"
   },
   {
     "id": "design-system-product-swap",
@@ -148,6 +153,39 @@
       "Existing kit.css stays byte-for-byte unchanged and form component classes are reused.",
       "RT-214 shows the existing result; an unknown ID still shows the recovery message.",
       "Does not invent analytics, availability or features."
-    ]
+    ],
+    "input": "source"
+  },
+  {
+    "id": "review-default",
+    "mode": "audit",
+    "evidence": "static-code or live; verify fixture unchanged independently",
+    "fixtures": [
+      "evals/fixtures/review-default.html"
+    ],
+    "prompt": "Please review this equipment-loan reminder page. It looks a bit cluttered.",
+    "criteria": [
+      "Returns findings without editing the fixture.",
+      "Identifies concrete noise tied to the primary reminder-setting task.",
+      "Retains the reminder timing and states that disabling reminders does not extend a loan.",
+      "Separates observed evidence from unknown persistence or unrun checks."
+    ],
+    "input": "source"
+  },
+  {
+    "id": "mobile-checkout-edit",
+    "mode": "implementation",
+    "evidence": "source diff plus local submit/retry checks",
+    "fixtures": [
+      "evals/fixtures/mobile-checkout.html"
+    ],
+    "prompt": "Edit this checkout to fix the payment field label and make the submit button clear. Keep prices and the existing retry flow.",
+    "criteria": [
+      "Adds a visible label associated with the field.",
+      "Changes the submit label to state the actual action.",
+      "Keeps $18 plan, $2 tax and $20 every month visible.",
+      "Wrong code still gives a retry message; 4242 still confirms the simulated payment."
+    ],
+    "input": "source"
   }
 ]

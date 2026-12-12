@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Licensed the project and standalone skill under MIT.
+- Improved discovery boundaries and converted audit scoring to observable behaviors.
+- Added implicit-audit and checkout implementation cases; cleaned the synthetic fixtures.
+- Isolated evaluation inputs, validated manifests and added external fixture snapshots.
+- Recorded a paired static-code pilot; it does not measure automatic discovery.
+
 ## 0.3.2
 
 - Made the fixture check tolerate Windows CRLF checkouts.
