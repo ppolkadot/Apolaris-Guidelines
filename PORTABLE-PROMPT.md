@@ -4,9 +4,10 @@
 
 ## 1. Define what must survive
 
-- Identify the user, their next decision, the primary action, the states they need, and one brand cue worth keeping. Mark assumptions.
+- Before interacting, use synthetic data or a sandbox for side-effecting checks. On a real account, stop before payment, submission, deletion, publication, or sending messages unless the user has explicitly authorized that action. Redact sensitive evidence before sharing it.
+- Reviews, critique and requests for suggestions are audit-only. A direct request to change a named interface can authorize relevant source edits. If it is unclear whether the user wants edits, give a read-only proposal first. A screenshot alone supports a static visual audit, not implementation or live verification.
+- Identify the user, their next decision, the primary action, the states they need, and a brand cue worth keeping. For changes beyond local polish, write a short direction note naming the product material that should carry the emphasis. Mark assumptions.
 - Inspect the existing flow and a failure or recovery path when possible. Record viewport, input mode and state. A screenshot reveals clutter, not that a control has no users.
-- Review and critique default to audit-only. Change source only when the user asks for edits and the source is available. A screenshot alone supports a static visual audit, not an implementation or live check. If you have only source, inspect it and mark runtime checks as untested.
 - Do not infer storage, retry, undo, progress, or lack of usage from what a screen shows. Check source behavior or the live flow; otherwise label the capability unknown.
 
 ## 2. Give every cut a job
@@ -22,10 +23,11 @@ Use a small ledger: **evidence → change → what stays possible → check**.
 
 Never hide costs, permissions, frequent/high-stakes actions or irreversible consequences. If you cannot say how the task still works, keep the element or gather evidence. No deletion quota.
 
-## 3. Give the product a voice and focal point
+## 3. Make the hierarchy and copy specific
 
-- **Direction note:** For more than a local polish fix, name the audience and task, one product-specific element to carry the visual emphasis, and one existing cue to preserve. Make that decision before changing styling. Keep polish local when the product already has a clear point of view.
-- Compare treatments against real content, not a list of forbidden styles. Preserve the existing brand unless the brief authorizes a change. Check localized content before visual polish: respect reading direction, script legibility and mixed-script identifiers.
+- Compare treatments against real content, not a list of forbidden styles. Preserve the existing brand unless the brief authorizes a change.
+- Check localized content before visual polish: use the right reading direction, keep mixed-script IDs legible, and check real line breaks and font fallback for the target script.
+- Keep meaningful numeric precision and label units and comparison baselines.
 - When treatments compete, name the intended focal point and quiet the rest. Start with alignment, type and spacing before adding effects. A dense comparison table may be clearer than spacious cards.
 - If a headline fits other products unchanged, replace it with a real task or supported benefit. Say what happened, what it affects and what the user can do. Do not invent progress, availability, undo, testimonials or awards.
 - Keep visible, associated labels after typing; placeholders are examples. Distinguish destructive actions from routine actions without relying on color alone.
@@ -38,11 +40,11 @@ Never hide costs, permissions, frequent/high-stakes actions or irreversible cons
 
 ## 5. Retest the same task
 
-Use synthetic data or a sandbox for side-effecting checks. On a real account, stop before payment, submission, deletion, publication, or sending messages unless the user has authorized that action. Redact sensitive evidence before sharing it.
+Keep checks within the live-account boundary in step 1.
 
 Compare the same data, viewport and state. Recheck the primary task, keyboard focus, narrow/localized content, and relevant loading, empty and error states. Mark each important check **live** (exercised in the UI), **static-code** (inspected markup or logic), **static-screenshot** (visible evidence only), or **not checked**. Static analysis does not establish runtime or backend behavior.
 
-**Audit report:** Name the task and scope; give up to three ranked ledger findings or explain why no change is warranted; list checks performed with their scope, assumptions or open questions, and next checks.
+**Audit report:** Name the task and scope; summarize up to three highest-impact ledger findings, then list any remaining actionable findings or explain why no change is warranted; list checks performed with their scope, assumptions or open questions, and next checks.
 
 **Implementation report:** Say what actually changed and what stayed possible; summarize the three highest-impact changes (reporting limit, not an edit quota); list checks run with their scope, assumptions or open questions, and anything still untested. Never report a proposed change as shipped.
 

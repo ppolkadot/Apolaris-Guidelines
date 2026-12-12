@@ -1,0 +1,14 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xml:lang="ja-JP" Title="レポートの書き出し" Width="330" Height="240">
+  <StackPanel Margin="16">
+    <TextBlock Text="書き出し" FontSize="20" />
+    <TextBlock Text="保存先" />
+    <TextBlock Width="170" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis"
+               Text="ドキュメント/年度別レポート/売上集計・東日本支店 FY26-JP-381.csv" />
+    <WrapPanel>
+      <Button Content="キャンセル" IsCancel="True" Margin="0,12,8,0" />
+      <Button Content="CSV を書き出す" IsDefault="True" Margin="0,12,0,0" />
+    </WrapPanel>
+  </StackPanel>
+</Window>

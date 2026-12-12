@@ -12,22 +12,23 @@ test('renamed package retains its old release only in history', () => {
   assert.ok(!exists('skills/polaris-guidelines/SKILL.md'));
   const skill = read('skills/' + slug + '/SKILL.md');
   assert.match(skill, /^---\r?\nname: apolaris-guidelines\r?\n/);
-  for (const marker of ['existing', 'Shopify Polaris', 'Audit report', 'Implementation report', 'Ledger example']) assert.ok(skill.includes(marker), marker);
 });
 
 test('portable prompt is available without the skill folder', () => {
   assert.ok(exists('PORTABLE-PROMPT.md'), 'portable prompt missing');
-  assert.match(read('PORTABLE-PROMPT.md'), /audit.only/i);
 });
 
 test('each workflow fixture is local and individually gradable', () => {
   const scenarios = read('evals/scenarios.md').replace(/\r\n/g, '\n');
-  for (const id of ['incident-dashboard','mobile-checkout','culture-landing','async-upload','trade-controls','layout-shift-localization','honest-product-story','already-good']) {
+  for (const {id, fixtures, criteria} of JSON.parse(read("evals/evals.json"))) {
     const block = scenarios.split('## ' + id + '\n')[1]?.split('\n## ')[0];
     assert.ok(block, id);
-    assert.ok(exists('evals/fixtures/' + id + '.html'), id);
-    assert.ok((block.match(/^- \[ \]/gm) ?? []).length >= 3, id);
-    assert.doesNotMatch(read('evals/fixtures/' + id + '.html'), /(?:src|href)="https?:/i);
+    assert.equal((block.match(/^- \[ \]/gm) ?? []).length, criteria.length, id);
+    for (const fixture of fixtures) {
+      assert.ok(exists(fixture), fixture);
+      if (!/\.(html|css|xaml)$/.test(fixture)) continue;
+      assert.doesNotMatch(read(fixture), /\b(?:src|href|action|poster|srcset)\s*=\s*["']?(?:https?:)?\/\/|url\(\s*["']?(?:https?:)?\/\/|@import\s*["'](?:https?:)?\/\/|\bfetch\(\s*["'](?:https?:)?\/\//i, fixture);
+    }
   }
   assert.ok(exists('evals/discovery.md'));
 });

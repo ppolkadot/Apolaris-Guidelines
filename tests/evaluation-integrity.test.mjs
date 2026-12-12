@@ -32,6 +32,11 @@ test("invalid outcomes, duplicated prompts and mixed screenshot inputs fail clos
   const load=p=>JSON.parse(readFileSync(new URL(p,root),"utf8"));
   const cases=load("evals/evals.json"), triggers=load("evals/triggers.json");
   validateInputs(cases,triggers,root);
+  for (const invalid of [undefined, null, 123]) {
+    const entries=structuredClone(cases);
+    entries[0].id=invalid;
+    assert.throws(()=>validateInputs(entries,triggers,root),/invalid or duplicate scenario id/);
+  }
   const bad=structuredClone(triggers);
   bad[0].expected="maybe";
   assert.throws(()=>validateInputs(cases,bad,root),/invalid trigger outcome/);

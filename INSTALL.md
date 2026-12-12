@@ -4,7 +4,7 @@ Apolaris is a folder of instructions and references, not a plugin executable. Co
 
 ## 1. Choose the right folder
 
-Download the [v0.6.1 source ZIP](https://github.com/ppolkadot/Apolaris-Guidelines/archive/refs/tags/v0.6.1.zip) or clone the repository. Inside it, find `skills/apolaris-guidelines`. Copy that folder, not the outer repository and not just the Markdown file.
+Download the [v0.7.0 source ZIP](https://github.com/ppolkadot/Apolaris-Guidelines/archive/refs/tags/v0.7.0.zip) or clone the repository. Inside it, find `skills/apolaris-guidelines`. Copy that folder, not the outer repository and not just the Markdown file.
 
 | Where you're using it | Put the folder here | Open it with |
 | --- | --- | --- |
@@ -26,11 +26,19 @@ For example, in Claude Code the installed entry point is `.claude/skills/apolari
 $parent = '.agents/skills'
 $target = Join-Path $parent 'apolaris-guidelines'
 if (Test-Path -LiteralPath $target) { throw 'Apolaris is already here; see Updating below.' }
-$src = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName())
-git clone --depth 1 --branch v0.6.1 https://github.com/ppolkadot/Apolaris-Guidelines.git $src
-if ($LASTEXITCODE -ne 0) { throw 'Clone failed.' }
-New-Item -ItemType Directory -Force -Path $parent | Out-Null
-Copy-Item -LiteralPath (Join-Path $src 'skills/apolaris-guidelines') -Destination $target -Recurse
+$tempRoot = (Resolve-Path -LiteralPath ([IO.Path]::GetTempPath())).Path
+$src = (New-Item -ItemType Directory -Path (Join-Path $tempRoot ([IO.Path]::GetRandomFileName())) -ErrorAction Stop).FullName
+try {
+  git clone --depth 1 --branch v0.7.0 https://github.com/ppolkadot/Apolaris-Guidelines.git (Join-Path $src 'source')
+  if ($LASTEXITCODE -ne 0) { throw 'Clone failed.' }
+  New-Item -ItemType Directory -Force -Path $parent | Out-Null
+  Copy-Item -LiteralPath (Join-Path $src 'source/skills/apolaris-guidelines') -Destination $target -Recurse -ErrorAction Stop
+} finally {
+  $resolved = Resolve-Path -LiteralPath $src -ErrorAction SilentlyContinue
+  if ($resolved -and $resolved.Path -eq $src -and (Split-Path -Parent $resolved.Path).TrimEnd([char]92,[char]47) -eq $tempRoot.TrimEnd([char]92,[char]47)) {
+    Remove-Item -LiteralPath $resolved.Path -Recurse -Force
+  }
+}
 ~~~
 
 **macOS/Linux:** Run this from the project root. Set `parent` to the client path if needed.
@@ -45,7 +53,8 @@ Copy-Item -LiteralPath (Join-Path $src 'skills/apolaris-guidelines') -Destinatio
     exit 1
   fi
   src=$(mktemp -d)
-  git clone --depth 1 --branch v0.6.1 https://github.com/ppolkadot/Apolaris-Guidelines.git "$src/source"
+  trap 'rm -rf -- "$src"' EXIT
+  git clone --depth 1 --branch v0.7.0 https://github.com/ppolkadot/Apolaris-Guidelines.git "$src/source"
   mkdir -p "$parent"
   cp -R "$src/source/skills/apolaris-guidelines" "$target"
 )

@@ -21,7 +21,12 @@ test("evaluations include implicit audits, multiple edit tasks and near-miss dis
   assert.ok(all.filter(c=>c.mode==="implementation").length>=2);
   const triggers=JSON.parse(read("evals/triggers.json"));
   assert.ok(triggers.some(x=>x.expected==="load"&&/Shopify storefront/i.test(x.prompt)));
-  for(const topic of [/dark mode/i,/WCAG/i,/brand redesign/i])assert.ok(triggers.some(x=>x.expected==="skip"&&topic.test(x.prompt)));
+  const live = all.find(c=>c.id==="live-account-boundary");
+  assert.equal(live?.mode,"audit");
+  assert.doesNotMatch(live.prompt,/\breview\b|\baudit\b|do not edit/i);
+  for (const topic of [/Arabic/i, /Windows tray/i, /shared cards/i]) {
+    for (const outcome of ["load","skip"]) assert.ok(triggers.some(x=>x.expected===outcome&&topic.test(x.prompt)));
+  }
 });
 test("root and skills examples do not contain the planted incident answer",()=>{
   assert.doesNotMatch(read("skills/apolaris-guidelines/SKILL.md"),/New incident/);

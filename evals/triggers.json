@@ -52,51 +52,91 @@
   {
     "id": "trigger-11",
     "expected": "skip",
-    "prompt": "Explain the Shopify Polaris DatePicker API; keep the UI as it is."
+    "prompt": "How do I wire the Shopify Polaris DatePicker to a date-range state?"
   },
   {
     "id": "trigger-12",
     "expected": "skip",
-    "prompt": "Create a checkout from an empty repo and a requirements brief."
+    "prompt": "I’m building our first checkout. Can you turn this requirements doc into a screen?"
   },
   {
     "id": "trigger-13",
     "expected": "skip",
-    "prompt": "Run a WCAG-only accessibility audit and report conformance issues."
+    "prompt": "I need a WCAG 2.2 AA conformance report for our sign-up flow."
   },
   {
     "id": "trigger-14",
     "expected": "skip",
-    "prompt": "Add dark mode using the same layout and copy."
+    "prompt": "Add a dark appearance option that remembers my system theme."
   },
   {
     "id": "trigger-15",
     "expected": "skip",
-    "prompt": "Add a new export action to this screen without changing other controls."
+    "prompt": "Can you add a button that exports just the selected rows as a CSV?"
   },
   {
     "id": "trigger-16",
     "expected": "skip",
-    "prompt": "Give the app a full brand redesign: new logo, palette and type system."
+    "prompt": "We’re changing the name, logo, type and color system. Rebrand the app to match."
   },
   {
     "id": "trigger-17",
     "expected": "skip",
-    "prompt": "Price the new subscription tier; do not touch the UI."
+    "prompt": "Can you recommend a price for the new annual subscription tier?"
   },
   {
     "id": "trigger-18",
     "expected": "skip",
-    "prompt": "Implement a working search on the existing table; no UX cleanup requested."
+    "prompt": "Can you make the table search match invoice numbers as well as names?"
   },
   {
     "id": "trigger-19",
     "expected": "skip",
-    "prompt": "Migrate dialogs to our new component library without changing the flows."
+    "prompt": "Move our dialogs from Radix to the shared component library while preserving behavior."
   },
   {
     "id": "trigger-20",
     "expected": "skip",
-    "prompt": "Write backend tests for the upload retry endpoint."
+    "prompt": "Add integration tests for resumable uploads that time out mid-request."
+  },
+  {
+    "id": "trigger-21",
+    "expected": "load",
+    "prompt": "In Arabic the station screen feels crowded. Can the next gate stand out without losing the elevator notice?"
+  },
+  {
+    "id": "trigger-22",
+    "expected": "skip",
+    "prompt": "Translate the labels in this station screen from English into Arabic."
+  },
+  {
+    "id": "trigger-23",
+    "expected": "load",
+    "prompt": "The menu on our Windows tray app is hard to scan now. Can you trim the clutter but keep the one-click actions?"
+  },
+  {
+    "id": "trigger-24",
+    "expected": "skip",
+    "prompt": "Add a Windows tray icon that opens Preferences and closes the app."
+  },
+  {
+    "id": "trigger-25",
+    "expected": "load",
+    "prompt": "Our shared cards repeat their status in three places. Can you simplify how they read across screens?"
+  },
+  {
+    "id": "trigger-26",
+    "expected": "skip",
+    "prompt": "Move the shared cards into a separate package without changing how they render."
+  },
+  {
+    "id": "trigger-27",
+    "expected": "load",
+    "prompt": "Give our old phone settings screen a stronger point of view without replacing the brand."
+  },
+  {
+    "id": "trigger-28",
+    "expected": "skip",
+    "prompt": "Can you invent a visual identity and the first set of screens for an unreleased finance app?"
   }
 ]

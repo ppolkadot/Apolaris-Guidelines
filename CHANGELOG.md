@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0
+
+- Clarify when to edit, what to preserve, and where to stop on live accounts.
+- Improve offline evaluation cases and discovery prompts. Write Unicode-safe snapshot baselines directly from the CLI.
+- Check released version pins and documentation links, run the tests from a source ZIP, and clean up temporary install clones.
+
+## 0.6.1
+
+- Packaging and documentation release; no changes to the review workflow.
+- Git tags from v0.1.0 through v0.6.1 were repointed on 2026-12-12. Old clones may contain different snapshots and commit IDs. Future fixes will use new tags rather than moving existing ones.
+
 ## 0.6.0
 
 - Added a product-led direction note and guidance for sizing polish to actual evidence.

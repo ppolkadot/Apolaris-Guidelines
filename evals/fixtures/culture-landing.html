@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#1d2230;background:#f9fafb}button,input,select,summary{font:inherit;margin:.25em;padding:.35em}button,summary{cursor:pointer}.festival{padding:1rem;background:repeating-linear-gradient(25deg,#ffdb33,#ffdb33 4px,#ffe15a 4px,#ffe15a 6px)}
 </style>
 <main>
-<header class="festival"><p>★ PREMIUM · TRENDING · RECOMMENDED</p><h1>Side B Festival</h1><p>14 May / 22–23 June</p><button data-msg="Ticket information: a date has not been labeled on this draft.">Discover</button></header>
+<header class="festival"><p>★ PREMIUM · TRENDING · RECOMMENDED</p><h1>Side B Festival</h1><p>14 May / 22–23 June</p><button data-msg="Side B Festival ticket information.">Discover</button></header>
 <p id="feedback" role="status"></p>
 </main>
 <script>for(const btn of document.querySelectorAll('[data-msg]'))btn.addEventListener('click',()=>{document.querySelector('#feedback').textContent=btn.dataset.msg;});</script>
