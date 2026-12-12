@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Added a quick start and standalone installation guide for supported hosts.
+- Extended review checks for native mobile, desktop, design systems and data-heavy tools.
+- Added safe verification boundaries for live accounts and sensitive evidence.
+
 ## 0.4.0
 
 - Licensed the project and standalone skill under MIT.

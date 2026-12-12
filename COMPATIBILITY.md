@@ -4,7 +4,7 @@ Apolaris uses the [Agent Skills standard](https://agentskills.io/specification).
 
 | Host | Project setup and invocation |
 | --- | --- |
-| [OpenAI Codex](https://learn.chatgpt.com/docs/build-skills), including ChatGPT desktop, CLI and Codex IDE extension | Copy into `.agents/skills/`; pick the skill or type `$apolaris-guidelines`. |
+| [OpenAI Codex](https://learn.chatgpt.com/docs/build-skills), including ChatGPT desktop, CLI and Codex IDE extension | Copy into `.agents/skills/`; use `$apolaris-guidelines` in Codex CLI or the IDE extension. In ChatGPT where the skill is installed and available, use the `@` picker. |
 | [Claude Code](https://code.claude.com/docs/en/skills), including supported editor integrations | Copy into `.claude/skills/`; use `/apolaris-guidelines`. For personal use, put it under `~/.claude/skills/`. |
 | [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills) and [Copilot CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | Copy into `.github/skills/`; check the client’s skill list, then choose the skill or ask Copilot to use it. |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | Copy into `.gemini/skills/`; check `/skills list` after opening the workspace. Gemini Code Assist versions without skill loading can use the portable prompt. |
@@ -15,6 +15,8 @@ Apolaris uses the [Agent Skills standard](https://agentskills.io/specification).
 | [Zed Agent](https://zed.dev/docs/ai/skills) | Copy into `.agents/skills/`; use the slash picker. External agents in Zed follow their own conventions. |
 | [OpenCode](https://opencode.ai/docs/skills/) | Copy into `.opencode/skills/`; ask the agent to load `apolaris-guidelines`. |
 | [Cline](https://docs.cline.bot/customization/skills) | Copy into `.cline/skills/`; use `/apolaris-guidelines` or select it in the Skills panel. |
+
+See the [installation guide](INSTALL.md) for download, copy, verification, and update steps.
 
 ## When the client has no loader
 

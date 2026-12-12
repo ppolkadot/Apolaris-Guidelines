@@ -3,7 +3,7 @@ name: apolaris-guidelines
 description: Use when asked to simplify, declutter, clean up, audit or polish an existing interface that is hard to scan, feels generic or overdesigned, or has canned copy. Improve interactions or existing product screenshots without losing capability, useful density or brand. Not for Shopify Polaris API help, greenfield UI, or standalone WCAG, theme, feature or rebrand work without a cleanup goal.
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Apolaris Guidelines
@@ -14,7 +14,7 @@ metadata:
 
 - Identify the user, their next decision, the primary action, the states they need, and one brand cue worth keeping. Mark assumptions.
 - Inspect the existing flow and a failure or recovery path when possible. Record viewport, input mode and state. A screenshot reveals clutter, not that a control has no users.
-- Review and critique default to audit-only. Change source only when the user asks for edits and the source is available. A screenshot alone supports a static visual audit, not an implementation or live check.
+- Review and critique default to audit-only. Change source only when the user asks for edits and the source is available. A screenshot alone supports a static visual audit, not an implementation or live check. If you have only source, inspect it and mark runtime checks as untested.
 - Do not infer storage, retry, undo, progress, or lack of usage from what a screen shows. Check source behavior or the live flow; otherwise label the capability unknown.
 
 ## 2. Give every cut a job
@@ -37,7 +37,7 @@ Never hide costs, permissions, frequent/high-stakes actions or irreversible cons
 - Keep visible, associated labels after typing; placeholders are examples. Distinguish destructive actions from routine actions without relying on color alone.
 
 <!-- native-only:start -->
-For a concrete decision, use [visual hierarchy](references/visual-hierarchy.md) for competing surfaces, [type and controls](references/type-and-controls.md) for labels, destructive controls, number alignment and truncation, and [copy and story](references/copy-and-story.md) for truthful listing screenshots.
+For a concrete decision, use [visual hierarchy](references/visual-hierarchy.md) for competing surfaces, [type and controls](references/type-and-controls.md) for labels, destructive controls, number alignment and truncation, and [copy and story](references/copy-and-story.md) for truthful listing screenshots. Use the [platform playbook](references/platform-playbook.md) when native conventions or input methods change the right fix.
 <!-- native-only:end -->
 
 ## 4. Make change readable
@@ -51,6 +51,8 @@ See [motion and feedback](references/motion-and-feedback.md) and [web CSS recipe
 <!-- native-only:end -->
 
 ## 5. Retest the same task
+
+Use synthetic data or a sandbox for side-effecting checks. On a real account, stop before payment, submission, deletion, publication, or sending messages unless the user has authorized that action. Redact sensitive evidence before sharing it.
 
 Compare the same data, viewport and state. Recheck the primary task, keyboard focus, narrow/localized content, and relevant loading, empty and error states. Mark each important check **live** (exercised in the UI), **static-code** (inspected markup or logic), **static-screenshot** (visible evidence only), or **not checked**. Static analysis does not establish runtime or backend behavior.
 

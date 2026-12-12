@@ -6,7 +6,7 @@
 
 - Identify the user, their next decision, the primary action, the states they need, and one brand cue worth keeping. Mark assumptions.
 - Inspect the existing flow and a failure or recovery path when possible. Record viewport, input mode and state. A screenshot reveals clutter, not that a control has no users.
-- Review and critique default to audit-only. Change source only when the user asks for edits and the source is available. A screenshot alone supports a static visual audit, not an implementation or live check.
+- Review and critique default to audit-only. Change source only when the user asks for edits and the source is available. A screenshot alone supports a static visual audit, not an implementation or live check. If you have only source, inspect it and mark runtime checks as untested.
 - Do not infer storage, retry, undo, progress, or lack of usage from what a screen shows. Check source behavior or the live flow; otherwise label the capability unknown.
 
 ## 2. Give every cut a job
@@ -36,10 +36,12 @@ Never hide costs, permissions, frequent/high-stakes actions or irreversible cons
 
 ## 5. Retest the same task
 
+Use synthetic data or a sandbox for side-effecting checks. On a real account, stop before payment, submission, deletion, publication, or sending messages unless the user has authorized that action. Redact sensitive evidence before sharing it.
+
 Compare the same data, viewport and state. Recheck the primary task, keyboard focus, narrow/localized content, and relevant loading, empty and error states. Mark each important check **live** (exercised in the UI), **static-code** (inspected markup or logic), **static-screenshot** (visible evidence only), or **not checked**. Static analysis does not establish runtime or backend behavior.
 
 **Audit report:** Name the task and scope; give up to three ranked ledger findings or explain why no change is warranted; list checks performed with their scope, assumptions or open questions, and next checks.
 
 **Implementation report:** Say what actually changed and what stayed possible; summarize the three highest-impact changes (reporting limit, not an edit quota); list checks run with their scope, assumptions or open questions, and anything still untested. Never report a proposed change as shipped.
 
-Use these instructions in a chat without a skill loader. Analyze only the material the user provides. If you cannot edit or verify the interface, give a static audit and do not claim otherwise.
+Use these instructions in a chat without a skill loader. Analyze only the material the user provides. If you cannot edit, do not claim to have changed anything; offer a proposal when asked. If you cannot verify the interface live, mark the limits of your static evidence.

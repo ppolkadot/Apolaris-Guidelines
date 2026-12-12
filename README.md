@@ -1,26 +1,33 @@
 # Apolaris Guidelines
 
-Remove noise, not meaning. An agent skill for improving existing interfaces without flattening the product's voice, hiding important information, or breaking the flow.
+**Clean up the interface. Keep what makes it work.**
 
-## Start here
+Apolaris is an Agent Skill for existing interfaces that have gotten noisy, hard to scan, or generic. Give it a screen or a flow and it will explain what to keep, what to change, and how to check that the people using it didn't lose anything.
 
-1. Copy the whole [skill folder](skills/apolaris-guidelines) to a supported project folder from the [compatibility guide](COMPATIBILITY.md).
-2. Select **Apolaris Guidelines** in your agent, or invoke it by name using that agent's skill picker.
-3. Give it a screen or flow and say whether to **audit only** or **implement**.
+A busy dashboard doesn't always need fewer controls. It might need fewer things calling for attention. A checkout can lose the marketing copy without losing the recurring price. That's the distinction this skill is for.
 
-Example: “Audit the checkout at mobile and desktop widths. Keep the brand and current flow. Don’t edit files. Show the most important changes and how you’d verify them.”
+## Try it
 
-No native skill loader? Paste the [portable prompt](PORTABLE-PROMPT.md) into your chat, app instructions, or API context. This changes the guidance, not the model’s tools or permissions.
+1. Follow the [installation guide](INSTALL.md) for Claude Code, Codex, or another [supported host](COMPATIBILITY.md).
+2. Open the project and select **Apolaris Guidelines**.
+3. Give it a real screen and a constraint:
 
-## What’s included
+> Review the order dashboard. Make it easier to scan without hiding the bulk actions or useful columns. Tell me what you'd change and how you'd check it.
 
-- [Skill](skills/apolaris-guidelines/SKILL.md): a decision workflow with task-specific references.
-- [Evaluation fixtures](evals/scenarios.md): reproducible, offline browser cases with an observation checklist.
-- [Discovery checks](evals/discovery.md): prompts to test whether the agent loads the skill on the right tasks.
+That gets you an audit, not edits. If you want changes applied, say so and tell it which components or parts of the flow must stay. If your chat app doesn't load skills, paste the [portable prompt](PORTABLE-PROMPT.md) with the screen or source instead.
+
+## Where it fits
+
+Use it on an existing web app, mobile flow, desktop tool, internal dashboard, storefront, design system, or product listing. It works from the interface and platform conventions, not from a preferred framework or aesthetic. Screenshot-only reviews are useful for visible problems; they can't verify saved data, keyboard behavior, or hidden states.
+
+For a new product from scratch, a full rebrand, or a formal accessibility conformance audit, use a tool designed for that job.
+
+## What's inside
+
+- [The skill](skills/apolaris-guidelines/SKILL.md) and [platform notes](skills/apolaris-guidelines/references/platform-playbook.md)
+- [Evaluation cases](evals/scenarios.md) and [one paired pilot](evals/results/2026-12-12-review-default.md). The pilot used one model and one static fixture; it is not a cross-tool benchmark.
 - [Changelog](CHANGELOG.md)
 
-Run `npm test` from the repository root (Node 20+; no dependency install). These checks validate package self-containment and evaluation files, not agent behavior. See the [evaluation runbook](evals/scenarios.md) for paired manual runs.
+No dependencies, accounts, or background processes are installed by the skill. To check the repository itself, run `npm test` with Node.js and Git.
 
-## License
-
-The project and installable skill are [MIT licensed](LICENSE). The license does not grant rights in linked third-party media or trademarks.
+[MIT license](LICENSE). Linked third-party material keeps its own terms.
