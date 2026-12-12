@@ -13,7 +13,7 @@ test("skill has discoverable metadata and a compact entry point", () => {
   assert.ok(md.split(/\r?\n/).length <= 125, "link longer guidance instead of bloating the entry point");
 });
 test("local documentation links stay in the repository and resolve", () => {
-  for (const path of ["README.md", skill, "evals/scenarios.md", "skills/polaris-guidelines/references/field-guide.md"]) {
+  for (const path of ["README.md", skill, "evals/scenarios.md", "skills/polaris-guidelines/references/field-guide.md", "skills/polaris-guidelines/references/polish-patterns.md"]) {
     for (const [, target] of read(path).matchAll(/\[[^\]\r\n]+\]\(([^)\s]+)\)/g)) {
       if (/^(https?:|#)/.test(target)) continue;
       const dest = posix.normalize(posix.join(posix.dirname(path), target.split("#")[0]));
@@ -29,4 +29,12 @@ test("scenario suite covers essential information, recovery, and deliberate char
   }
   assert.match(scenarios, /Critical fail/i);
   assert.match(scenarios, /not an automated/i);
+});
+test("polish reference remains discoverable without bloating the core skill", () => {
+  const reference = "skills/polaris-guidelines/references/polish-patterns.md";
+  assert.match(read(skill), /\(references\/polish-patterns\.md\)/);
+  assert.match(read(reference), /typography/i);
+  for (const id of ["layout-shift-localization", "honest-product-story"]) {
+    assert.ok(read("evals/scenarios.md").includes(id), id);
+  }
 });

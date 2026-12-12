@@ -18,7 +18,8 @@ For other Agent Skills-compatible clients, put that same folder in the client's 
 
 - [SKILL.md](skills/polaris-guidelines/SKILL.md): the decision workflow for audit and implementation.
 - [Field guide](skills/polaris-guidelines/references/field-guide.md): examples, craft notes, browser checks.
+- [Practical polish patterns](skills/polaris-guidelines/references/polish-patterns.md): typography, stable controls, motion pacing, truthful product storytelling.
 - [Evaluation scenarios](evals/scenarios.md): repeatable prompts and observable pass/fail criteria.
 - Packaging checks: from the repository root, run `node --test tests/packaging.test.mjs` with Node 20+.
 
-The first version is v0.1.0. Packaging checks verify the repo structure and local links; they do not score the quality of an actual UI.
+Version v0.2.0 adds practical polish patterns and two manual evaluation scenarios. Packaging checks verify the repo structure and local links; they do not score the quality of an actual UI.

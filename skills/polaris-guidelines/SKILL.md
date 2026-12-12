@@ -36,7 +36,7 @@ Never hide costs, permissions, irreversible consequences, or frequent/high-stake
 
 ## 4. Make change readable
 
-Animate a relationship or state, not every element. Use stable loading geometry, visible non-motion feedback, and a reduced-motion equivalent. Preserve keyboard and touch alternatives to hover, swipe, hold, and selection-based actions. Reuse component states rather than introducing an effect system for one screen.
+Keep controls stable across state changes; don’t make people wait for motion on frequent actions. Animate a relationship or state, not every element. Use stable loading geometry, visible non-motion feedback, and a reduced-motion equivalent. Preserve keyboard and touch alternatives to hover, swipe, hold, and selection-based actions. Reuse component states rather than introducing an effect system for one screen.
 
 ## 5. Verify the same task before and after
 
@@ -44,4 +44,4 @@ Compare the same data, state, and viewport. Check that the user can find the pri
 
 **Report:** one sentence on what improved; up to three high-value changes; what was preserved; what was verified or remains untested. For audits, use the ledger and rank by impact.
 
-Read the [field guide](references/field-guide.md) for specific visual traps, motion examples, and a browser review checklist.
+Read the [field guide](references/field-guide.md) for specific visual traps, motion examples, and a browser review checklist. Read [practical polish patterns](references/polish-patterns.md) for typography, hit targets, interaction pacing, or product storytelling.
