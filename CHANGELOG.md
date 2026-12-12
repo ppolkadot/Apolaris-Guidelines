@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Made the fixture check tolerate Windows CRLF checkouts.
+
 ## 0.3.1
 
 - Clarified audit scope, evidence levels, visible labels and destructive actions.

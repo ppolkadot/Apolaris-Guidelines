@@ -21,7 +21,7 @@ test('portable prompt is available without the skill folder', () => {
 });
 
 test('each workflow fixture is local and individually gradable', () => {
-  const scenarios = read('evals/scenarios.md');
+  const scenarios = read('evals/scenarios.md').replace(/\r\n/g, '\n');
   for (const id of ['incident-dashboard','mobile-checkout','culture-landing','async-upload','trade-controls','layout-shift-localization','honest-product-story','already-good']) {
     const block = scenarios.split('## ' + id + '\n')[1]?.split('\n## ')[0];
     assert.ok(block, id);

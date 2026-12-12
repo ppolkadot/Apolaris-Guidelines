@@ -2,7 +2,7 @@
 name: apolaris-guidelines
 description: Use when refining an existing interface to feel clearer, friendlier, more premium, or less generic and AI-generated. Audit or remove UI bloat, polish interactions, rewrite canned copy, or improve an existing product's listing screenshots. Account for what each cut did so capability and brand survive. Not for Shopify Polaris API help or new interfaces from scratch.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Apolaris Guidelines
