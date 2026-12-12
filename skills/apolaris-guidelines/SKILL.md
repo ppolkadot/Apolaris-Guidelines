@@ -3,7 +3,7 @@ name: apolaris-guidelines
 description: Use when asked to simplify, declutter, clean up, audit or polish an existing interface that is hard to scan, feels generic or overdesigned, or has canned copy. Improve interactions or existing product screenshots without losing capability, useful density or brand. Not for Shopify Polaris API help, greenfield UI, or standalone WCAG, theme, feature or rebrand work without a cleanup goal.
 license: MIT
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Apolaris Guidelines
