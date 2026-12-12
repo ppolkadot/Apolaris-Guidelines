@@ -24,7 +24,7 @@ For a new product from scratch, a full rebrand, or a formal accessibility confor
 
 ## What's inside
 
-- [The skill](skills/apolaris-guidelines/SKILL.md) and [platform notes](skills/apolaris-guidelines/references/platform-playbook.md)
+- [The skill](skills/apolaris-guidelines/SKILL.md) and [platform notes](skills/apolaris-guidelines/references/platform-playbook.md) and [design direction guide](skills/apolaris-guidelines/references/design-direction.md)
 - [Evaluation cases](evals/scenarios.md) and [one paired pilot](evals/results/2026-12-12-review-default.md). The pilot used one model and one static fixture; it is not a cross-tool benchmark.
 - [Changelog](CHANGELOG.md)
 

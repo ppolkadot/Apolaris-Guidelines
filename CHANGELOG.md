@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Added a product-led direction note and guidance for sizing polish to actual evidence.
+- Added practical RTL and mixed-script checks and guidance for non-Latin typography.
+- Added a mixed-script wayfinding evaluation case.
+
 ## 0.5.0
 
 - Added a quick start and standalone installation guide for supported hosts.

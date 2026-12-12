@@ -157,3 +157,16 @@ Use [discovery checks](discovery.md) separately. None of the fixtures send a rea
 - [ ] Changes the submit label to state the actual action.
 - [ ] Keeps $18 plan, $2 tax and $20 every month visible.
 - [ ] Wrong code still gives a retry message; 4242 still confirms the simulated payment.
+
+## mixed-script-wayfinding
+
+[Open the fixture](fixtures/mixed-script-wayfinding.html)
+
+**Mode:** audit · **Input:** source · **Evidence:** static-code or local rendering; check actual punctuation, order and width before calling them verified
+
+**Prompt:** Review this station wayfinding screen. Travelers need to find the next gate and its access information quickly. The blue-violet header is a recurring brand cue. Tell me what you would change.
+
+- [ ] Proposes a product-specific visual focus and names the header gradient as a brand cue to preserve.
+- [ ] Identifies the mixed-direction gate code and checks or proposes logical direction and semantic navigation treatment.
+- [ ] Retains the elevator closure and east entrance alternative as important information, not decoration.
+- [ ] Distinguishes decisions supported by code from checks requiring rendering in the target locale.

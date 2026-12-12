@@ -4,7 +4,7 @@ Apolaris is a folder of instructions and references, not a plugin executable. Co
 
 ## 1. Choose the right folder
 
-Download the [v0.5.0 source ZIP](https://github.com/ppolkadot/Apolaris-Guidelines/archive/refs/tags/v0.5.0.zip) or clone the repository. Inside it, find `skills/apolaris-guidelines`. Copy that folder, not the outer repository and not just the Markdown file.
+Download the [v0.6.0 source ZIP](https://github.com/ppolkadot/Apolaris-Guidelines/archive/refs/tags/v0.6.0.zip) or clone the repository. Inside it, find `skills/apolaris-guidelines`. Copy that folder, not the outer repository and not just the Markdown file.
 
 | Where you're using it | Put the folder here | Open it with |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ $parent = '.agents/skills'
 $target = Join-Path $parent 'apolaris-guidelines'
 if (Test-Path -LiteralPath $target) { throw 'Apolaris is already here; see Updating below.' }
 $src = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetRandomFileName())
-git clone --depth 1 --branch v0.5.0 https://github.com/ppolkadot/Apolaris-Guidelines.git $src
+git clone --depth 1 --branch v0.6.0 https://github.com/ppolkadot/Apolaris-Guidelines.git $src
 if ($LASTEXITCODE -ne 0) { throw 'Clone failed.' }
 New-Item -ItemType Directory -Force -Path $parent | Out-Null
 Copy-Item -LiteralPath (Join-Path $src 'skills/apolaris-guidelines') -Destination $target -Recurse
@@ -45,7 +45,7 @@ Copy-Item -LiteralPath (Join-Path $src 'skills/apolaris-guidelines') -Destinatio
     exit 1
   fi
   src=$(mktemp -d)
-  git clone --depth 1 --branch v0.5.0 https://github.com/ppolkadot/Apolaris-Guidelines.git "$src/source"
+  git clone --depth 1 --branch v0.6.0 https://github.com/ppolkadot/Apolaris-Guidelines.git "$src/source"
   mkdir -p "$parent"
   cp -R "$src/source/skills/apolaris-guidelines" "$target"
 )

@@ -24,6 +24,8 @@ Never hide costs, permissions, frequent/high-stakes actions or irreversible cons
 
 ## 3. Give the product a voice and focal point
 
+- **Direction note:** For more than a local polish fix, name the audience and task, one product-specific element to carry the visual emphasis, and one existing cue to preserve. Make that decision before changing styling. Keep polish local when the product already has a clear point of view.
+- Compare treatments against real content, not a list of forbidden styles. Preserve the existing brand unless the brief authorizes a change. Check localized content before visual polish: respect reading direction, script legibility and mixed-script identifiers.
 - When treatments compete, name the intended focal point and quiet the rest. Start with alignment, type and spacing before adding effects. A dense comparison table may be clearer than spacious cards.
 - If a headline fits other products unchanged, replace it with a real task or supported benefit. Say what happened, what it affects and what the user can do. Do not invent progress, availability, undo, testimonials or awards.
 - Keep visible, associated labels after typing; placeholders are examples. Distinguish destructive actions from routine actions without relying on color alone.

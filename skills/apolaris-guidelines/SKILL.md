@@ -3,7 +3,7 @@ name: apolaris-guidelines
 description: Use when asked to simplify, declutter, clean up, audit or polish an existing interface that is hard to scan, feels generic or overdesigned, or has canned copy. Improve interactions or existing product screenshots without losing capability, useful density or brand. Not for Shopify Polaris API help, greenfield UI, or standalone WCAG, theme, feature or rebrand work without a cleanup goal.
 license: MIT
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Apolaris Guidelines
@@ -32,12 +32,14 @@ Never hide costs, permissions, frequent/high-stakes actions or irreversible cons
 
 ## 3. Give the product a voice and focal point
 
+- **Direction note:** For more than a local polish fix, name the audience and task, one product-specific element to carry the visual emphasis, and one existing cue to preserve. Make that decision before changing styling. Keep polish local when the product already has a clear point of view.
+- Compare treatments against real content, not a list of forbidden styles. Preserve the existing brand unless the brief authorizes a change. Check localized content before visual polish: respect reading direction, script legibility and mixed-script identifiers.
 - When treatments compete, name the intended focal point and quiet the rest. Start with alignment, type and spacing before adding effects. A dense comparison table may be clearer than spacious cards.
 - If a headline fits other products unchanged, replace it with a real task or supported benefit. Say what happened, what it affects and what the user can do. Do not invent progress, availability, undo, testimonials or awards.
 - Keep visible, associated labels after typing; placeholders are examples. Distinguish destructive actions from routine actions without relying on color alone.
 
 <!-- native-only:start -->
-For a concrete decision, use [visual hierarchy](references/visual-hierarchy.md) for competing surfaces, [type and controls](references/type-and-controls.md) for labels, destructive controls, number alignment and truncation, and [copy and story](references/copy-and-story.md) for truthful listing screenshots. Use the [platform playbook](references/platform-playbook.md) when native conventions or input methods change the right fix.
+For a concrete decision, use [visual hierarchy](references/visual-hierarchy.md) for competing surfaces, [type and controls](references/type-and-controls.md) for labels, destructive controls, number alignment and truncation, and [copy and story](references/copy-and-story.md) for truthful listing screenshots. Use the [platform playbook](references/platform-playbook.md) when native conventions or input methods change the right fix. See [design direction](references/design-direction.md) when competing treatments mask the product or the direction is unclear.
 <!-- native-only:end -->
 
 ## 4. Make change readable
