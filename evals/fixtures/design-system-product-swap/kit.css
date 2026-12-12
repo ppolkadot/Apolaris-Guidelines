@@ -1,0 +1,4 @@
+:root{font:1rem/1.5 system-ui,sans-serif;--paper:#fffdf5;--ink:#27250c;--accent:#315b39;--radius:.5rem;--line:#a9ad96;color:var(--ink);background:var(--paper)}
+.frame{max-width:40rem;margin:2rem auto;padding:1rem}.lede{font-size:1.15rem}.panel{padding:1rem;border:1px solid var(--line);border-radius:var(--radius)}.panel label{display:block;font-weight:600}
+.field,.action{box-sizing:border-box;max-width:100%;margin:.4rem .2rem .4rem 0;font:inherit;padding:.55em .7em;border:1px solid var(--line);border-radius:var(--radius)}
+.action{background:var(--accent);color:white;cursor:pointer}.action:focus-visible,.field:focus-visible{outline:3px solid var(--ink);outline-offset:3px}

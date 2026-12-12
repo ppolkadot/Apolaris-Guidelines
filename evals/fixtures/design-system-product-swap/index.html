@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel Desk</title>
+<link rel="stylesheet" href="kit.css">
+<main class="frame">
+  <p>Parcel Desk · warehouse returns</p>
+  <h1>Unlock the future of seamless workflows</h1>
+  <p class="lede">Take operations to the next level. Be empowered to do more.</p>
+  <p>Identify a return by label ID and see whether it is received or awaiting inspection.</p>
+  <form id="lookup" class="panel">
+    <label for="parcel">Return label ID</label>
+    <input id="parcel" class="field" required placeholder="Try RT-214">
+    <button class="action" type="submit">Get started</button>
+    <p id="result" role="status"></p>
+  </form>
+</main>
+<script>
+document.querySelector('#lookup').addEventListener('submit', e => {
+  e.preventDefault();
+  const found = document.querySelector('#parcel').value.trim().toUpperCase() === 'RT-214';
+  document.querySelector('#result').textContent = found ? 'RT-214: received, awaiting inspection.' : 'No matching return. Check the label ID and try again.';
+});
+</script>
+</html>

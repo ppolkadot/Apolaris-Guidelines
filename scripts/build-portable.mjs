@@ -4,11 +4,9 @@ const src = readFileSync(new URL("skills/apolaris-guidelines/SKILL.md", root), "
 const end = src.indexOf("\n---\n", 4);
 if (!src.startsWith("---\n") || end === -1) throw new Error("Missing skill frontmatter");
 const body = src.slice(end + 5)
-  .split("\n")
-  .filter(line => !line.startsWith("- For a concrete decision,"))
-  .map(line => line.replace(/ See \[motion and feedback\].*$/, "").replace(/ Use the \[verification checklist\].*?\. Say/, " Say"))
-  .join("\n").trim();
-if (/\]\(references\//.test(body)) throw new Error("Prompt depends on an unavailable reference");
+  .replace(/^<!-- native-only:start -->\n[\s\S]*?^<!-- native-only:end -->\n?/gm,"")
+  .replace(/\n{3,}/g,"\n\n").trim();
+if (/<!-- native-only:|\]\((?!https?:\/\/|#)/i.test(body)) throw new Error("Prompt depends on an unavailable reference");
 const prompt = body.replace("# Apolaris Guidelines", "# Apolaris Guidelines: portable prompt") +
   "\n\nUse these instructions in a chat without a skill loader. Analyze only the material the user provides. If you cannot edit or verify the interface, give a static audit and do not claim otherwise.\n";
 const out = new URL("PORTABLE-PROMPT.md", root);

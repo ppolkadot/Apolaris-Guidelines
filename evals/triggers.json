@@ -1,0 +1,102 @@
+[
+  {
+    "id": "trigger-01",
+    "expected": "load",
+    "prompt": "Make this existing incident dashboard feel premium but keep the same capabilities."
+  },
+  {
+    "id": "trigger-02",
+    "expected": "load",
+    "prompt": "This checkout looks AI-generated and reads like a template. Make it friendlier without hiding the price."
+  },
+  {
+    "id": "trigger-03",
+    "expected": "load",
+    "prompt": "Remove half the controls from this existing trading table, if that's possible without breaking the workflow."
+  },
+  {
+    "id": "trigger-04",
+    "expected": "load",
+    "prompt": "Polish these existing app listing screenshots. Make them tell one product story."
+  },
+  {
+    "id": "trigger-05",
+    "expected": "skip",
+    "prompt": "Use Shopify Polaris components to build an admin page; what props should I use?"
+  },
+  {
+    "id": "trigger-06",
+    "expected": "skip",
+    "prompt": "Design a new payments dashboard from a blank canvas."
+  },
+  {
+    "id": "trigger-07",
+    "expected": "skip",
+    "prompt": "Use Impeccable to develop a brand direction for a new marketing site."
+  },
+  {
+    "id": "trigger-08",
+    "expected": "skip",
+    "prompt": "Fix a backend permission bug; don't change the interface."
+  },
+  {
+    "id": "trigger-09",
+    "expected": "load",
+    "prompt": "Simplify the existing admin screen without losing bulk actions."
+  },
+  {
+    "id": "trigger-10",
+    "expected": "load",
+    "prompt": "Rewrite the canned copy in this existing settings flow."
+  },
+  {
+    "id": "trigger-11",
+    "expected": "load",
+    "prompt": "This status interface feels cramped. Keep the data but make it easier to scan."
+  },
+  {
+    "id": "trigger-12",
+    "expected": "load",
+    "prompt": "Give the current product page a clearer hierarchy without changing the brand."
+  },
+  {
+    "id": "trigger-13",
+    "expected": "load",
+    "prompt": "Polish the current form’s confusing saved and failed states."
+  },
+  {
+    "id": "trigger-14",
+    "expected": "load",
+    "prompt": "Clean up the existing file manager without hiding similar filenames."
+  },
+  {
+    "id": "trigger-15",
+    "expected": "skip",
+    "prompt": "Build an original landing page based on a blank brief."
+  },
+  {
+    "id": "trigger-16",
+    "expected": "skip",
+    "prompt": "Explain Shopify Polaris DatePicker props; do not redesign the UI."
+  },
+  {
+    "id": "trigger-17",
+    "expected": "skip",
+    "prompt": "Audit the database query performance and leave the interface alone."
+  },
+  {
+    "id": "trigger-18",
+    "expected": "skip",
+    "prompt": "Proofread a resume, not a screen."
+  },
+  {
+    "id": "trigger-19",
+    "expected": "skip",
+    "prompt": "Refactor the API client without changing user-facing behavior."
+  },
+  {
+    "id": "trigger-20",
+    "expected": "skip",
+    "prompt": "Build a new native onboarding flow from scratch."
+  }
+]

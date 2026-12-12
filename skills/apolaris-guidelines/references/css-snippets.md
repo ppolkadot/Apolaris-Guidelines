@@ -40,3 +40,11 @@ If active tabs must become bold, a hidden sizing label can reserve room for the 
 ~~~
 
 Test mobile browser chrome and the virtual keyboard separately: `dvh` does not guarantee the keyboard outcome you want. Hyphenation depends on browser dictionaries. Stable scrollbar gutters concern classic scrollbars, not overlays.
+
+For optical alignment on tested display headings, opt in only when both properties are supported. Keep normal heading metrics elsewhere; check accents and script/font fallback before shipping.
+
+~~~css
+@supports (text-box-trim: trim-both) and (text-box-edge: cap alphabetic) {
+  .display-heading { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+}
+~~~

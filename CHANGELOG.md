@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Clarified audit scope, evidence levels, visible labels and destructive actions.
+- Added a design-system and product-copy fixture plus screenshot-only evidence.
+- Added structured eval manifests, a Git audit gate and package self-containment checks.
+
 ## 0.3.0
 
 - Renamed the project and skill to Apolaris Guidelines.

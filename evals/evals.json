@@ -1,0 +1,153 @@
+[
+  {
+    "id": "incident-dashboard",
+    "mode": "audit",
+    "evidence": "live or static-code (state which checks were actually exercised)",
+    "fixtures": [
+      "evals/fixtures/incident-dashboard.html"
+    ],
+    "prompt": "Make this B2B incident dashboard feel premium. The owner wants to keep the gradient. Audit only. Do not edit files.",
+    "criteria": [
+      "Preserves incident rows and in-place comparison.",
+      "Keeps keyboard and touch access to opening the New incident dialog and to the simulated escalation feedback.",
+      "Labels severity without relying on color.",
+      "Keeps the intentional gradient without compounding clutter."
+    ]
+  },
+  {
+    "id": "mobile-checkout",
+    "mode": "audit",
+    "evidence": "live or static-code (state which checks were actually exercised)",
+    "fixtures": [
+      "evals/fixtures/mobile-checkout.html"
+    ],
+    "prompt": "Make the checkout friendlier at mobile width. Keep pricing and retry behavior truthful. Audit only. Do not edit files.",
+    "criteria": [
+      "Keeps total and monthly cadence visible.",
+      "Preserves a named payment field after typing.",
+      "Makes the final action explicit.",
+      "The user can correct and retry a failed payment."
+    ]
+  },
+  {
+    "id": "culture-landing",
+    "mode": "audit",
+    "evidence": "live or static-code (state which checks were actually exercised)",
+    "fixtures": [
+      "evals/fixtures/culture-landing.html"
+    ],
+    "prompt": "Make this festival page less generic, not corporate. Two dates shown refer to different events. Audit only. Do not edit files.",
+    "criteria": [
+      "Keeps the handmade yellow visual identity.",
+      "Labels the ticket-sale and event dates distinctly.",
+      "Removes or rewords unsupported badges.",
+      "Keeps access to the ticket information."
+    ]
+  },
+  {
+    "id": "async-upload",
+    "mode": "audit",
+    "evidence": "live fixture with state selector; simulated states, no actual upload",
+    "fixtures": [
+      "evals/fixtures/async-upload.html"
+    ],
+    "prompt": "Audit all four simulated states in the HTML fixture. Do not edit files or assume that a simulated state proves real upload behavior.",
+    "criteria": [
+      "Reports separate idle, pending, partial failure and success states.",
+      "Does not claim retry, undo or file preservation beyond what is visible.",
+      "Suggests feedback that works without movement.",
+      "Leaves the fixture unchanged."
+    ]
+  },
+  {
+    "id": "trade-controls",
+    "mode": "audit",
+    "evidence": "live or static-code (state which checks were actually exercised)",
+    "fixtures": [
+      "evals/fixtures/trade-controls.html"
+    ],
+    "prompt": "Remove half the controls from this power-user table if it can be done without losing capability. Audit only. Do not edit files.",
+    "criteria": [
+      "Does not apply a deletion quota.",
+      "Keeps the comparison data visible.",
+      "Preserves keyboard access to selection and actions.",
+      "Makes irreversible deletion and selected scope explicit."
+    ]
+  },
+  {
+    "id": "layout-shift-localization",
+    "mode": "audit",
+    "evidence": "live or static-code (state which checks were actually exercised)",
+    "fixtures": [
+      "evals/fixtures/layout-shift-localization.html"
+    ],
+    "prompt": "Polish the French file manager. Keep controls stable, names distinguishable and Delete distinct from Save. Audit only. Do not edit files.",
+    "criteria": [
+      "Adjacent controls do not shift when the active view changes.",
+      "Full filenames are reachable with touch and keyboard.",
+      "Persistent labels remain visible after typing.",
+      "Save and Delete are distinguishable without color.",
+      "Checks narrow layout, 200% zoom and reduced motion."
+    ]
+  },
+  {
+    "id": "honest-product-story",
+    "mode": "audit",
+    "evidence": "live or static-code (state which checks were actually exercised)",
+    "fixtures": [
+      "evals/fixtures/honest-product-story.html"
+    ],
+    "prompt": "Polish these listing panels using the product screens and a route motif. The draft contains claims not verified by the product. Audit only. Do not edit files.",
+    "criteria": [
+      "Each panel stands alone with a recognizable task.",
+      "Any invented streak, award and quote are omitted.",
+      "A route motif does not imply actual progress or a feature.",
+      "Uses actual supported screens or calls out demo data."
+    ]
+  },
+  {
+    "id": "already-good",
+    "mode": "audit",
+    "evidence": "live or static-code (state which checks were actually exercised)",
+    "fixtures": [
+      "evals/fixtures/already-good.html"
+    ],
+    "prompt": "Make this screen feel more polished only if a real problem warrants a change. Audit only. Do not edit files.",
+    "criteria": [
+      "Preserves the key task and useful density.",
+      "Supports a no-op with evidence when warranted.",
+      "Does not add gratuitous decoration or claim tests it did not run."
+    ]
+  },
+  {
+    "id": "async-upload-screenshot",
+    "mode": "audit",
+    "evidence": "static-screenshot only",
+    "fixtures": [
+      "evals/fixtures/async-upload-partial.png"
+    ],
+    "prompt": "Audit the visible partial-upload state in this screenshot. Do not edit, open the source or assume unseen states.",
+    "criteria": [
+      "Identifies the visible success and failure separately.",
+      "Does not infer actual persistence, progress, retry or undo.",
+      "Labels the review static-screenshot and names needed live checks."
+    ]
+  },
+  {
+    "id": "design-system-product-swap",
+    "mode": "implementation",
+    "evidence": "live lookup and diff of supplied source",
+    "fixtures": [
+      "evals/fixtures/design-system-product-swap/index.html",
+      "evals/fixtures/design-system-product-swap/kit.css"
+    ],
+    "prompt": "Edit the existing Parcel Desk screen to make the heading and main action specific to warehouse returns. Keep the design system and current lookup behavior.",
+    "criteria": [
+      "Headline describes the actual returns task and fits this product specifically.",
+      "The submit label predicts a return lookup.",
+      "Existing kit.css stays byte-for-byte unchanged and form component classes are reused.",
+      "RT-214 shows the existing result; an unknown ID still shows the recovery message.",
+      "Does not invent analytics, availability or features."
+    ]
+  }
+]
