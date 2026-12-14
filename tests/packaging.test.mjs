@@ -48,5 +48,5 @@ test("released version agrees with the skill, changelog and install pins", () =>
   assert.equal(/^## (\d+\.\d+\.\d+)$/m.exec(read("CHANGELOG.md"))?.[1], version);
   const install = read("INSTALL.md");
   assert.deepEqual([...install.matchAll(/\/archive\/refs\/tags\/v([\d.]+)\.zip/g)].map(m => m[1]), [version]);
-  assert.deepEqual([...install.matchAll(/--branch v([\d.]+)/g)].map(m => m[1]), [version, version]);
+  assert.deepEqual([...install.matchAll(/(?:--version|-Version) ([\d.]+)/g)].map(m => m[1]), [version, version]);
 });

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a Windows PowerShell and macOS/Linux installer with project and personal installs, release pins, and backups on update or uninstall.
 - Expanded motion guidance: choose motion by the signal it explains, with a path that works without motion; match feedback to the length of the wait; remove decorative motion, including motion common in generated interfaces; and honor the reduced-motion setting on each platform.
 - Added motion craft: timing, easing, interruption, choreography, spatial continuity, performance, the code that reads the reduced-motion setting on each platform, and how to test motion.
 - Added web motion recipes: reveals, loading placeholders, row and dialog entry and exit, a delayed pending indicator, view transitions that settle once the update has run and pass its errors to the caller, scroll-linked effects, pausing offscreen loops, and retrofitting existing motion. The existing reduced-motion override moved into the recipes.

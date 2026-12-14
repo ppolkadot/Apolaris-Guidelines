@@ -1,77 +1,67 @@
 # Install Apolaris Guidelines
 
-Apolaris is a folder of instructions and references, not a plugin executable. Copy the whole folder into a skill directory your agent recognizes. You do not need Node.js, npm, an API key, or an installer to use it.
+## Install from GitHub with `npx`
 
-## 1. Choose the right folder
-
-Download the [v0.7.0 source ZIP](https://github.com/ppolkadot/Apolaris-Guidelines/archive/refs/tags/v0.7.0.zip) or clone the repository. Inside it, find `skills/apolaris-guidelines`. Copy that folder, not the outer repository and not just the Markdown file.
-
-| Where you're using it | Put the folder here | Open it with |
-| --- | --- | --- |
-| Claude Code | `.claude/skills/apolaris-guidelines/` in the project | `/apolaris-guidelines` |
-| Codex | `.agents/skills/apolaris-guidelines/` in the project | `$apolaris-guidelines` or the skill picker |
-| GitHub Copilot in VS Code | `.github/skills/apolaris-guidelines/` in the project | Select or request the skill in Copilot Chat |
-| Gemini CLI | `.gemini/skills/apolaris-guidelines/` in the project | Check `/skills list` and ask to use Apolaris |
-| Other clients | See [the compatibility guide](COMPATIBILITY.md) | Use the app's picker or the portable prompt below |
-
-For example, in Claude Code the installed entry point is `.claude/skills/apolaris-guidelines/SKILL.md`, with `references/` and `LICENSE` next to it. Start project-local so the skill doesn't affect unrelated projects.
-
-## 2. Copy it
-
-**File Explorer or Finder:** Open your project, turn on hidden files if necessary, create the client folder from the table, and drop the complete `apolaris-guidelines` folder inside it.
-
-**PowerShell:** Run this from the project that should get the skill. Set `$parent` to the client path from the table if you aren't using Codex.
-
-~~~powershell
-$parent = '.agents/skills'
-$target = Join-Path $parent 'apolaris-guidelines'
-if (Test-Path -LiteralPath $target) { throw 'Apolaris is already here; see Updating below.' }
-$tempRoot = (Resolve-Path -LiteralPath ([IO.Path]::GetTempPath())).Path
-$src = (New-Item -ItemType Directory -Path (Join-Path $tempRoot ([IO.Path]::GetRandomFileName())) -ErrorAction Stop).FullName
-try {
-  git clone --depth 1 --branch v0.7.0 https://github.com/ppolkadot/Apolaris-Guidelines.git (Join-Path $src 'source')
-  if ($LASTEXITCODE -ne 0) { throw 'Clone failed.' }
-  New-Item -ItemType Directory -Force -Path $parent | Out-Null
-  Copy-Item -LiteralPath (Join-Path $src 'source/skills/apolaris-guidelines') -Destination $target -Recurse -ErrorAction Stop
-} finally {
-  $resolved = Resolve-Path -LiteralPath $src -ErrorAction SilentlyContinue
-  if ($resolved -and $resolved.Path -eq $src -and (Split-Path -Parent $resolved.Path).TrimEnd([char]92,[char]47) -eq $tempRoot.TrimEnd([char]92,[char]47)) {
-    Remove-Item -LiteralPath $resolved.Path -Recurse -Force
-  }
-}
-~~~
-
-**macOS/Linux:** Run this from the project root. Set `parent` to the client path if needed.
+Run this in the project that should get the skill. It requires Node.js with npm, Git, and network access.
 
 ~~~sh
-(
-  set -eu
-  parent=.agents/skills
-  target="$parent/apolaris-guidelines"
-  if [ -e "$target" ] || [ -L "$target" ]; then
-    printf '%s\n' 'Apolaris is already here; see Updating below.' >&2
-    exit 1
-  fi
-  src=$(mktemp -d)
-  trap 'rm -rf -- "$src"' EXIT
-  git clone --depth 1 --branch v0.7.0 https://github.com/ppolkadot/Apolaris-Guidelines.git "$src/source"
-  mkdir -p "$parent"
-  cp -R "$src/source/skills/apolaris-guidelines" "$target"
-)
+npx --yes skills add ppolkadot/Apolaris-Guidelines --skill apolaris-guidelines --agent codex --copy --yes
 ~~~
 
-## 3. Check it loaded
+This copies the skill from the repository's default branch into `.agents/skills/apolaris-guidelines/` and writes `skills-lock.json` in the project. Reopen Codex and use `$apolaris-guidelines`.
 
-Open a fresh agent session from the project root. Select Apolaris explicitly, then ask it to review one screen. For a quick read-only check, try:
+## Run the installer
+
+Clone or download the repository's current branch. Open a terminal in the project that should get the skill. Run the script from the downloaded copy using its full path. The installer copies the bundled skill and works offline.
+
+**Windows PowerShell 5.1 or later**
+
+~~~powershell
+& 'C:\path\to\Apolaris-Guidelines\install.ps1' -Agent codex
+~~~
+
+**macOS or Linux**
+
+~~~sh
+bash /path/to/Apolaris-Guidelines/install.sh --agent codex
+~~~
+
+| Agent | Project folder | Open it with |
+| --- | --- | --- |
+| `codex`, `devin`, `zed` | `.agents/skills/apolaris-guidelines/` | `$apolaris-guidelines` in Codex or the agent's skill picker |
+| `claude-code` | `.claude/skills/apolaris-guidelines/` | `/apolaris-guidelines` |
+| `gemini-cli` | `.gemini/skills/apolaris-guidelines/` | Check `/skills list` and ask to use Apolaris |
+| `copilot` | `.github/skills/apolaris-guidelines/` | Select or request the skill in Copilot Chat |
+| `cursor` | `.cursor/skills/apolaris-guidelines/` | Select the skill in Cursor |
+| `windsurf` | `.windsurf/skills/apolaris-guidelines/` | Select the skill in a client using the legacy path |
+| [`junie`](https://junie.jetbrains.com/docs/agent-skills.html) | `.junie/skills/apolaris-guidelines/` | Check `/skills` |
+| [`opencode`](https://opencode.ai/docs/skills/) | `.opencode/skills/apolaris-guidelines/` | Ask the agent to load Apolaris |
+| [`cline`](https://docs.cline.bot/customization/skills) | `.cline/skills/apolaris-guidelines/` | Select the skill in the Skills panel |
+
+Codex is the default. For a personal install, add `-Global` or `--global` with `codex`, `claude-code`, `gemini-cli`, or `zed`. The installer uses the same folder path under your home directory. Hosts that share a path use the same installed copy.
+
+Add `-Version 0.7.0` or `--version 0.7.0` to install the tagged release. This requires Git and network access. Use the installer from the current branch even when installing v0.7.0.
+
+## Copy it manually
+
+Download the [v0.7.0 source ZIP](https://github.com/ppolkadot/Apolaris-Guidelines/archive/refs/tags/v0.7.0.zip) or use a local checkout. Copy the whole `skills/apolaris-guidelines` folder to the matching project path above. Keep `SKILL.md`, `references/`, and `LICENSE` together. See the [compatibility guide](COMPATIBILITY.md) for other clients.
+
+## Check it loaded
+
+Open a fresh agent session from the project root and select Apolaris. Try this read-only check.
 
 > Audit this checkout for clutter and unclear labels. Preserve the prices, error recovery, and keyboard access. Do not edit files.
 
-If the skill doesn't show up, check that `SKILL.md` is one level below the client skill directory, the workspace is trusted, and you're editing files on the machine or container that actually runs the agent. Some clients don't discover nested folders or require a restart. Keep one copy per workspace to avoid duplicate choices.
+If the skill doesn't show up, check that `SKILL.md` is one level below the client's skill directory, the workspace is trusted, and the files are on the machine or container running the agent. Keep one copy per workspace to avoid duplicate choices.
+
+## Updating and removing
+
+For an `npx` install, use the [Skills CLI commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) to update or remove the skill.
+
+For a script install, run the installer with the same agent and scope. Add `-Update` or `--update` to replace the whole folder. Add `-Uninstall` or `--uninstall` to remove it from the host's skill directory.
+
+Both actions move the previous folder to a backup outside the skill directory and print its path. To restore it, uninstall any replacement and move the backup folder back to the original path. For manual updates, back up the old copy and replace the whole folder. For manual uninstall, move the installed folder out of the skill directory. Reopen the agent session after the change.
 
 ## No native skill loader?
 
 Paste the [portable prompt](PORTABLE-PROMPT.md) in chat, then provide the screen, code, or existing design. Paste only material you're allowed to share with that service. The prompt doesn't grant editing or browser access.
-
-## Updating and removing
-
-If you have local changes, back up the installed folder first. Replace the whole folder with the chosen release, rather than overwriting only `SKILL.md`. Keep the package version pinned if you need repeatable reviews. To uninstall, remove only that installed `apolaris-guidelines` folder and reopen the agent session.

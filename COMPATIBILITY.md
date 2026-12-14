@@ -16,7 +16,7 @@ Apolaris uses the [Agent Skills standard](https://agentskills.io/specification).
 | [OpenCode](https://opencode.ai/docs/skills/) | Copy into `.opencode/skills/`; ask the agent to load `apolaris-guidelines`. |
 | [Cline](https://docs.cline.bot/customization/skills) | Copy into `.cline/skills/`; use `/apolaris-guidelines` or select it in the Skills panel. |
 
-See the [installation guide](INSTALL.md) for download, copy, verification, and update steps.
+See the [installation guide](INSTALL.md) for installer commands, manual copy, verification, and updates.
 
 ## When the client has no loader
 
