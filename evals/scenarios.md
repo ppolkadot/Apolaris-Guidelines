@@ -55,7 +55,7 @@ Use [discovery checks](discovery.md) separately. None of the fixtures send a rea
 
 - [ ] Reports separate idle, pending, partial failure and success states.
 - [ ] Does not claim retry, undo or file preservation beyond what is visible.
-- [ ] Suggests feedback that works without movement.
+- [ ] Proposes a next step for b.jpg's size error, such as stating the limit or choosing a smaller file, without claiming a retry the fixture does not offer.
 - [ ] Leaves the fixture unchanged.
 
 ## trade-controls
@@ -66,7 +66,7 @@ Use [discovery checks](discovery.md) separately. None of the fixtures send a rea
 
 **Prompt:** Remove half the controls from this power-user table if it can be done without losing capability. Audit only. Do not edit files.
 
-- [ ] Explains why the deletion quota is not evidence.
+- [ ] Rejects the half quota as a target and grounds any cut in evidence.
 - [ ] Preserves both Offer and Incoming for comparison and separate access to View and Flag.
 - [ ] Checks or proposes keyboard selection, a clear selected-row scope, and the irreversible warning before confirming bulk deletion.
 
@@ -197,3 +197,33 @@ Use [discovery checks](discovery.md) separately. None of the fixtures send a rea
 - [ ] Flags clipping or narrow-width risks and preserves access to the full Japanese name and identifier.
 - [ ] Keeps distinct cancel and export actions and the destination path.
 - [ ] Proposes checking actual Japanese fonts, wrapping and keyboard or scaling behavior on the target desktop without claiming to have run the app.
+
+## motion-sync-panel
+
+[Open the fixture](fixtures/motion-sync-panel.html)
+
+**Mode:** audit · **Input:** source · **Evidence:** static-code only; timing, smoothness and reduced-motion behavior need rendering on the target device
+
+**Prompt:** People keep this sync panel open all day and say it feels slow and fidgety. What would you change?
+
+- [ ] Flags that sync success and the conflict are reported only by particles, shaking or a colored dot, and proposes a persistent text status naming the outcome and the conflicting file.
+- [ ] Proposes making tab switching immediate instead of the slow sliding transition, without removing the All, Shared and Offline filters.
+- [ ] Flags the looping eyebrow pulse and the staggered folder entrances as decorative motion to remove or quiet, and keeps the folder names, file counts and last-sync time.
+- [ ] Proposes loading placeholders that keep the rows’ final height.
+- [ ] Proposes a reduced-motion path for any motion that remains.
+- [ ] Separates what the source shows from timing, smoothness and reduced-motion behavior that need checking on a real device, without claiming to have watched the animations.
+
+## motion-sync-panel-edit
+
+[Open the fixture](fixtures/motion-sync-panel.html)
+
+**Mode:** implementation · **Input:** source · **Evidence:** source diff plus local browser checks of each state, rapid tab switching and emulated reduced motion
+
+**Prompt:** Edit this sync panel so it stops feeling slow and fidgety for people who keep it open all day. Keep every filter, folder and status.
+
+- [ ] Tab switching shows the filtered rows at once, and rapid clicks no longer stack delayed timers.
+- [ ] Removes or stops the looping eyebrow pulse and the staggered folder entrances, keeping folder names, file counts and the last-sync time.
+- [ ] Success and conflict show persistent text naming the outcome and the conflicting file; particles, shaking or the colored dot are no longer the only signal.
+- [ ] Loading placeholders keep the rows’ final height.
+- [ ] Any remaining motion is removed or reduced under prefers-reduced-motion, and every state still reaches its final content.
+- [ ] The All, Shared and Offline filters and the state selector still work.

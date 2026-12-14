@@ -20,11 +20,6 @@ Use only for a demonstrated problem on a web surface. Keep native semantics (inc
 
 /* Classic scrollbars: avoid a horizontal jump in the affected scroller. */
 .results { overflow: auto; scrollbar-gutter: stable; }
-
-/* Scope motion reduction to decoration; preserve focus and readable status. */
-@media (prefers-reduced-motion: reduce) {
-  .decorative-reveal { animation: none; transition: none; transform: none; opacity: 1; }
-}
 ~~~
 
 If active tabs must become bold, a hidden sizing label can reserve room for the heavy state. Prefer a real second span with `aria-hidden="true"` over `::after { content: attr(...) }`, whose text may be exposed by assistive technology. Derive both spans from the same locale string and test name, keyboard, wrapping and zoom.
@@ -48,3 +43,5 @@ For optical alignment on tested display headings, opt in only when both properti
   .display-heading { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
 }
 ~~~
+
+For motion, use the [web motion recipes](web-motion.md).

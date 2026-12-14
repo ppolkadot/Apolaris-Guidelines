@@ -25,7 +25,7 @@ For a new product from scratch, a full rebrand, or a formal accessibility confor
 ## What's inside
 
 - [The skill](skills/apolaris-guidelines/SKILL.md) with [platform notes](skills/apolaris-guidelines/references/platform-playbook.md) and a [design direction guide](skills/apolaris-guidelines/references/design-direction.md).
-- [Evaluation cases](evals/scenarios.md) and [one paired pilot](evals/results/2026-12-12-review-default.md). The pilot used one model and one static fixture; it is not a cross-tool benchmark.
+- [Evaluation cases](evals/scenarios.md) with measured v0.7.0 results: [paired runs with and without the skill](evals/results/2026-12-12-v0.7.0-paired.md) and [skill discovery](evals/results/2026-12-12-v0.7.0-discovery.md). Both used Claude Code with two models and one run per prompt; they are not a cross-tool benchmark. Motion cases and a description comparison were measured again [before 0.8.0](evals/results/2026-12-14-motion-and-discovery.md). The earlier [v0.4.0 pilot](evals/results/2026-12-12-review-default.md) is kept for reference.
 - [Changelog](CHANGELOG.md)
 
 No dependencies, accounts, or background processes are installed by the skill. To check the repository itself, run `npm test` with Node.js and Git.

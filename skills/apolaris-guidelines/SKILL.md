@@ -45,17 +45,17 @@ Never hide costs, permissions, frequent/high-stakes actions or irreversible cons
 - Keep visible, associated labels after typing; placeholders are examples. Distinguish destructive actions from routine actions without relying on color alone.
 
 <!-- native-only:start -->
-For a concrete decision, use [visual hierarchy](references/visual-hierarchy.md) for competing surfaces, [type and controls](references/type-and-controls.md) for labels, destructive controls, number alignment and truncation, and [copy and story](references/copy-and-story.md) for truthful listing screenshots. See [localization and numbers](references/localization.md) for RTL, CJK and comparisons.
+For a concrete decision, use [visual hierarchy](references/visual-hierarchy.md) for competing surfaces, [type and controls](references/type-and-controls.md) for labels, destructive controls, menu size, number alignment and truncation, and [copy and story](references/copy-and-story.md) for truthful listing screenshots. See [localization and numbers](references/localization.md) for RTL, CJK and comparisons.
 <!-- native-only:end -->
 
 ## 4. Make change readable
 
 - Keep controls and loading geometry stable. Acknowledge input promptly; report success only when it happened.
-- Animate a relationship or state only where it helps. Keep frequent actions quick and give the same essential information without motion.
+- Animate a relationship or state only where it helps. Keep frequent actions quick, never make people wait for a transition, and give the same essential information without motion. Remove decorative motion that competes with the task, and honor the system's reduced-motion setting.
 - Keep visible, keyboard- and touch-usable alternatives to hover, hold and swipe.
 
 <!-- native-only:start -->
-See [motion and feedback](references/motion-and-feedback.md) and [web CSS recipes](references/css-snippets.md).
+When the interface animates or feels slow, read [motion and feedback](references/motion-and-feedback.md) first. Read [motion craft](references/motion-craft.md) before tuning timing or platform code, and the [web motion recipes](references/web-motion.md) before editing web motion. For stable layout CSS, see the [web CSS recipes](references/css-snippets.md).
 <!-- native-only:end -->
 
 ## 5. Retest the same task

@@ -11,4 +11,6 @@ Use this when the same cleanup idea behaves differently across devices, framewor
 | Product listings and screenshots | Supported capabilities, recognizable product vocabulary and authentic claims | Each panel makes sense alone. Confirm facts, identify demo data and separate verified capabilities from aspiration. |
 | Shared component library | Tokens, public component API, semantics, variants and existing screen behavior | Check one consumer of each changed variant plus negative states. Favor a scoped fix; do not widen a shared change for a single screen. |
 
+For motion, reuse the platform's own transitions and test with its reduced-motion setting on: Reduce Motion on Apple platforms, Remove animations on Android, Animation effects on Windows, and `prefers-reduced-motion` on the web. See [motion and feedback](motion-and-feedback.md), and [motion craft](motion-craft.md) for the API that reads the setting on each platform.
+
 If a project has no interface or user-facing presentation, this skill isn't the right tool. If you only have source or screenshots, do the useful audit you can and say which behavior you couldn't check.

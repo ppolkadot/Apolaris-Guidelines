@@ -35,7 +35,7 @@ Never hide costs, permissions, frequent/high-stakes actions or irreversible cons
 ## 4. Make change readable
 
 - Keep controls and loading geometry stable. Acknowledge input promptly; report success only when it happened.
-- Animate a relationship or state only where it helps. Keep frequent actions quick and give the same essential information without motion.
+- Animate a relationship or state only where it helps. Keep frequent actions quick, never make people wait for a transition, and give the same essential information without motion. Remove decorative motion that competes with the task, and honor the system's reduced-motion setting.
 - Keep visible, keyboard- and touch-usable alternatives to hover, hold and swipe.
 
 ## 5. Retest the same task

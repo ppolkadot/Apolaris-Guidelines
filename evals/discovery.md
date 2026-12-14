@@ -32,5 +32,9 @@ Use the [trigger manifest](triggers.json) in fresh sessions without naming the s
 | Do not load | Move the shared cards into a separate package without changing how they render. |
 | Load | Give our old phone settings screen a stronger point of view without replacing the brand. |
 | Do not load | Can you invent a visual identity and the first set of screens for an unreleased finance app? |
+| Load | Our ops dashboard pulses and slides every time data refreshes. People say it feels fidgety. Calm it down without hiding updates. |
+| Do not load | Create a Lottie animation sequence for our new product launch video. |
+| Load | Switching tabs in our app takes almost a second because of the animation. Make it feel snappy. |
+| Do not load | Write a WebGL particle background for the hero of a site we are starting from scratch. |
 
 A genuine audit of an existing Shopify storefront is in scope; Shopify Polaris API help is not.

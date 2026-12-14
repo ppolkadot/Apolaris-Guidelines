@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>motion-sync-panel</title>
+<style>
+*{box-sizing:border-box}body{font:1rem/1.5 system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem;color:#1d2230;background:#f9fafb}button,select{font:inherit;margin:.25em;padding:.35em}button{cursor:pointer}
+.eyebrow{display:inline-block;margin:0;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.6}}
+.list{list-style:none;padding:0;transition:transform .9s cubic-bezier(.68,-.6,.32,1.6),opacity .9s}
+.list.switching{transform:translateX(-40%);opacity:0}
+.folder[hidden]{display:none}.folder{display:flex;justify-content:space-between;align-items:center;min-height:4.5rem;border-bottom:1px solid #d5d9e2;animation:enter .6s ease-out both}
+.folder:nth-child(2){animation-delay:.6s}.folder:nth-child(3){animation-delay:1.2s}
+@keyframes enter{from{opacity:0;transform:translateY(2rem)}}
+.loading .folder{min-height:1.5rem;margin:.5rem 0;color:transparent;background:linear-gradient(90deg,#e4e7ee,#f4f5f8,#e4e7ee);background-size:200% 100%;animation:shimmer 1s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.conflict{animation:shake .4s 3}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.dot{color:#c62828}
+.burst span{position:fixed;left:50%;top:50%;width:.5rem;height:.5rem;border-radius:50%;animation:fly 1.4s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
+</style>
+<main>
+<div id="fixture-controls"><p>Simulation: select a state to reproduce it.</p><label for="state">Sync state</label><select id="state"><option value="idle">Synced</option><option value="loading">Loading folders</option><option value="success">Sync finished</option><option value="conflict">Conflict</option></select></div>
+<section id="panel">
+<p class="eyebrow">✨ Smart Sync</p>
+<h1>Sync</h1>
+<p>Last synced 09:42</p>
+<div role="tablist" aria-label="Folders"><button role="tab" aria-selected="true">All</button><button role="tab" aria-selected="false">Shared</button><button role="tab" aria-selected="false">Offline</button></div>
+<ul class="list" id="list"><li class="folder" data-tags="shared"><span>Planning</span><span>12 files</span></li><li class="folder" data-tags="shared offline"><span>Design reviews</span><span>34 files</span></li><li class="folder" data-tags="offline"><span>Q3-plan.md</span><span id="q3-state">1 file</span></li></ul>
+<button type="button" id="sync">Sync now</button>
+<div class="burst" id="burst" aria-hidden="true"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s), panel=$('#panel'), list=$('#list'), q3=$('#q3-state'), burst=$('#burst'), state=$('#state');
+function confetti(){burst.textContent='';for(let i=0;i<24;i++){const s=document.createElement('span');s.style.background=`hsl(${i*15} 80% 55%)`;s.style.setProperty('--x',`${Math.cos(i)*40}vw`);s.style.setProperty('--y',`${Math.sin(i)*40}vh`);burst.append(s);}}
+function render(v){panel.classList.toggle('loading',v==='loading');panel.classList.remove('conflict');q3.textContent='1 file';q3.className='';burst.textContent='';
+  if(v==='success')confetti();
+  if(v==='conflict'){void panel.offsetWidth;panel.classList.add('conflict');q3.textContent='●';q3.className='dot';}}
+for(const tab of document.querySelectorAll('[role="tab"]'))tab.onclick=()=>{for(const t of document.querySelectorAll('[role="tab"]'))t.setAttribute('aria-selected',t===tab);list.classList.add('switching');setTimeout(()=>{list.classList.remove('switching');const f=tab.textContent.toLowerCase();for(const li of list.children)li.hidden=f!=='all'&&!li.dataset.tags.split(' ').includes(f);},900);};
+$('#sync').onclick=()=>render('success');
+state.onchange=()=>render(state.value);
+const initial=new URLSearchParams(location.search).get('state');if(['idle','loading','success','conflict'].includes(initial)){state.value=initial;render(initial);}
+if(new URLSearchParams(location.search).get('capture')==='1')$('#fixture-controls').hidden=true;
+</script>
+</html>

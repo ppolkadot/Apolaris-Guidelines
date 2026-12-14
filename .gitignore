@@ -1,0 +1,12 @@
+# Files from other skills and agent tools. Only skills/apolaris-guidelines ships.
+.impeccable/
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.windsurf/
+skills-lock.json
+
+# Local review notes
+REVIEW.md

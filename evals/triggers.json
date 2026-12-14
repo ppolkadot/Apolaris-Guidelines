@@ -138,5 +138,25 @@
     "id": "trigger-28",
     "expected": "skip",
     "prompt": "Can you invent a visual identity and the first set of screens for an unreleased finance app?"
+  },
+  {
+    "id": "trigger-29",
+    "expected": "load",
+    "prompt": "Our ops dashboard pulses and slides every time data refreshes. People say it feels fidgety. Calm it down without hiding updates."
+  },
+  {
+    "id": "trigger-30",
+    "expected": "skip",
+    "prompt": "Create a Lottie animation sequence for our new product launch video."
+  },
+  {
+    "id": "trigger-31",
+    "expected": "load",
+    "prompt": "Switching tabs in our app takes almost a second because of the animation. Make it feel snappy."
+  },
+  {
+    "id": "trigger-32",
+    "expected": "skip",
+    "prompt": "Write a WebGL particle background for the hero of a site we are starting from scratch."
   }
 ]
